@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Navy ink — diambil dari wordmark logo */
+  --color-ink-950: #050d1f;
+  --color-ink-900: #0a1a3a;
+  --color-ink-800: #13254a;
+  --color-ink-700: #263a63;
+  --color-ink-600: #45577d;
+  --color-ink-500: #5f7094;
+  --color-ink-400: #8d9bb8;
+  --color-ink-300: #b9c3d6;
+  --color-ink-200: #dbe1ec;
+  --color-ink-100: #ecf0f6;
+  --color-ink-50: #f6f8fb;
+
+  /* Brand blue — diambil dari simbol logo */
+  --color-brand-50: #eef5ff;
+  --color-brand-100: #d9e8ff;
+  --color-brand-200: #b5d3ff;
+  --color-brand-300: #84b6ff;
+  --color-brand-400: #4d93ff;
+  --color-brand-500: #1f74ff;
+  --color-brand-600: #1159eb;
+  --color-brand-700: #0f47c4;
+  --color-brand-800: #133d9b;
+  --color-brand-900: #15377a;
+
+  --color-canvas: #f7f8fb;
+
+  --color-success-50: #ecfdf5;
+  --color-success-600: #0f7a57;
+  --color-warning-50: #fffbeb;
+  --color-warning-600: #a85a07;
+  --color-danger-50: #fef2f2;
+  --color-danger-600: #c2322b;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink-800 antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-brand-600 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+}
+
+@utility eyebrow {
+  @apply font-mono text-xs font-medium tracking-[0.14em] text-brand-600 uppercase;
+}
+
+/* Grid halus bergaya blueprint untuk latar hero */
+@utility bg-blueprint {
+  background-image:
+    linear-gradient(to right, rgb(10 26 58 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 26 58 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@utility bg-blueprint-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Tipografi artikel blog & studi kasus */
+@utility prose-cv {
+  @apply text-[17px] leading-[1.75] text-ink-700;
+
+  & > * + * {
+    @apply mt-5;
+  }
+  & h2 {
+    @apply mt-12 text-2xl font-bold tracking-tight text-ink-900;
+  }
+  & h3 {
+    @apply mt-9 text-xl font-semibold tracking-tight text-ink-900;
+  }
+  & a {
+    @apply font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors hover:decoration-brand-600;
+  }
+  & strong {
+    @apply font-semibold text-ink-900;
+  }
+  & ul,
+  & ol {
+    @apply space-y-2 pl-6;
+  }
+  & ul {
+    @apply list-disc marker:text-brand-500;
+  }
+  & ol {
+    @apply list-decimal marker:font-mono marker:text-sm marker:text-ink-500;
+  }
+  & blockquote {
+    @apply border-l-2 border-brand-500 pl-5 text-ink-600 italic;
+  }
+  & code {
+    @apply rounded bg-ink-100 px-1.5 py-0.5 font-mono text-[0.85em] text-ink-900;
+  }
+  & pre {
+    @apply overflow-x-auto rounded-xl bg-ink-950 p-5 text-sm leading-relaxed text-ink-100;
+  }
+  & pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+  & hr {
+    @apply my-10 border-ink-200;
+  }
+  & table {
+    @apply block w-full overflow-x-auto text-left text-[15px];
+  }
+  & th {
+    @apply border-b border-ink-200 px-3 py-2.5 font-semibold whitespace-nowrap text-ink-900;
+  }
+  & td {
+    @apply border-b border-ink-100 px-3 py-2.5 align-top;
+  }
+  & img {
+    @apply rounded-xl;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-rise {
+  animation: rise-in 0.7s var(--ease-out-quart) both;
+}
