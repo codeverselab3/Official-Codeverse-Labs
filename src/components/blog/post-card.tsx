@@ -3,9 +3,12 @@ import { ArrowUpRight, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { CoverImage } from "@/components/ui/cover-image";
 import { formatDate } from "@/lib/format";
+import { DEFAULT_LOCALE, getSiteCopy, type Locale } from "@/lib/i18n";
 import type { PostSummary } from "@/lib/types";
 
-export function PostCard({ post }: { post: PostSummary }) {
+export function PostCard({ post, locale = DEFAULT_LOCALE }: { post: PostSummary; locale?: Locale }) {
+  const copy = getSiteCopy(locale).blogPage;
+
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white transition-[border-color,box-shadow] duration-200 hover:border-ink-300 hover:shadow-[0_10px_30px_rgb(10_26_58/0.06)]">
       {post.cover_url ? (
@@ -23,14 +26,14 @@ export function PostCard({ post }: { post: PostSummary }) {
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap items-center gap-3 text-xs text-ink-500">
           <time dateTime={post.published_at ?? undefined} className="font-mono">
-            {formatDate(post.published_at)}
+            {formatDate(post.published_at, locale)}
           </time>
           <span aria-hidden className="text-ink-300">
             ·
           </span>
           <span className="inline-flex items-center gap-1 font-mono">
             <Clock className="size-3.5" aria-hidden />
-            {post.reading_minutes} mnt baca
+            {post.reading_minutes} {copy.minReadShort}
           </span>
         </div>
 
@@ -54,7 +57,7 @@ export function PostCard({ post }: { post: PostSummary }) {
             href={`/blog/${post.slug}`}
             className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700"
           >
-            Baca
+            {copy.readShort}
             <ArrowUpRight className="size-4" aria-hidden />
           </Link>
         </div>

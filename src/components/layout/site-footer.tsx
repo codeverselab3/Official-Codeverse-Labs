@@ -1,37 +1,38 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { services, site } from "@/config/site";
 import { env } from "@/lib/env";
 import { cn } from "@/lib/format";
+import { DEFAULT_LOCALE, getSiteCopy, type Locale } from "@/lib/i18n";
 
-export function SiteFooter() {
+export function SiteFooter({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
   const year = new Date().getFullYear();
+  const copy = getSiteCopy(locale);
 
   return (
     <footer className="bg-ink-950 text-ink-300">
       <div className="container-page grid gap-10 py-14 md:grid-cols-12">
         <div className="min-w-0 md:col-span-4">
           <Logo inverted />
-          <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-ink-400">{site.description}</p>
+          <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-ink-400">{copy.site.description}</p>
         </div>
 
-        <FooterColumn title="Layanan" className="md:col-span-3">
-          {services.map((service) => (
+        <FooterColumn title={copy.footer.servicesTitle} className="md:col-span-3">
+          {copy.services.map((service) => (
             <FooterLink key={service.key} href={`/layanan#${service.key}`}>
               {service.title}
             </FooterLink>
           ))}
         </FooterColumn>
 
-        <FooterColumn title="Perusahaan" className="md:col-span-2">
-          <FooterLink href="/portofolio">Portofolio</FooterLink>
-          <FooterLink href="/tentang">Tentang kami</FooterLink>
-          <FooterLink href="/blog">Blog</FooterLink>
-          <FooterLink href="/kontak">Kontak</FooterLink>
+        <FooterColumn title={copy.footer.companyTitle} className="md:col-span-2">
+          <FooterLink href="/portofolio">{copy.footer.portfolio}</FooterLink>
+          <FooterLink href="/tentang">{copy.footer.about}</FooterLink>
+          <FooterLink href="/blog">{copy.footer.blog}</FooterLink>
+          <FooterLink href="/kontak">{copy.footer.contact}</FooterLink>
         </FooterColumn>
 
-        <FooterColumn title="Hubungi" className="md:col-span-3">
+        <FooterColumn title={copy.footer.contactTitle} className="md:col-span-3">
           {env.contactEmail ? (
             <a href={`mailto:${env.contactEmail}`} className="flex items-center gap-2.5 break-all hover:text-white">
               <Mail className="size-4 shrink-0 text-ink-500" aria-hidden />
@@ -51,14 +52,14 @@ export function SiteFooter() {
           ) : null}
           <p className="flex items-center gap-2.5">
             <MapPin className="size-4 shrink-0 text-ink-500" aria-hidden />
-            {site.location}
+            {copy.site.location}
           </p>
-          <p className="text-ink-400">{site.hours}</p>
+          <p className="text-ink-400">{copy.site.hours}</p>
           <Link
             href="/kontak"
             className="mt-1 inline-flex w-fit items-center gap-1.5 font-semibold text-brand-300 transition-colors hover:text-white"
           >
-            Mulai konsultasi
+            {copy.footer.startConsultation}
             <ArrowUpRight className="size-4" aria-hidden />
           </Link>
         </FooterColumn>
@@ -66,8 +67,10 @@ export function SiteFooter() {
 
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col gap-2 py-6 text-sm text-ink-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Codeverse Labs. Hak cipta dilindungi.</p>
-          <p className="font-mono text-xs tracking-wide">Dibangun dengan Next.js & Supabase</p>
+          <p>
+            © {year} {copy.site.name}. {copy.footer.rights}
+          </p>
+          <p className="font-mono text-xs tracking-wide">{copy.footer.builtWith}</p>
         </div>
       </div>
     </footer>

@@ -1,12 +1,22 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { ProjectCover } from "@/components/projects/project-cover";
-import { categoryLabels } from "@/config/site";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/format";
+import { DEFAULT_LOCALE, getSiteCopy, type Locale } from "@/lib/i18n";
 import type { ProjectSummary } from "@/lib/types";
 
-export function ProjectCard({ project, wide = false }: { project: ProjectSummary; wide?: boolean }) {
+export function ProjectCard({
+  project,
+  wide = false,
+  locale = DEFAULT_LOCALE,
+}: {
+  project: ProjectSummary;
+  wide?: boolean;
+  locale?: Locale;
+}) {
+  const copy = getSiteCopy(locale);
+
   return (
     <article
       className={cn(
@@ -33,7 +43,7 @@ export function ProjectCard({ project, wide = false }: { project: ProjectSummary
       <div className={cn("flex min-w-0 flex-1 flex-col p-5 sm:p-6", wide && "justify-between md:col-span-6 md:p-8")}>
         <div>
           <div className="flex items-center justify-between gap-2">
-            <Badge tone="brand">{categoryLabels[project.category]}</Badge>
+            <Badge tone="brand">{copy.categories[project.category]}</Badge>
             {project.year ? <span className="shrink-0 font-mono text-xs text-ink-500">{project.year}</span> : null}
           </div>
 
@@ -49,14 +59,12 @@ export function ProjectCard({ project, wide = false }: { project: ProjectSummary
         </div>
 
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-ink-100 pt-4">
-          <span className="truncate font-mono text-xs text-ink-500">
-            {project.stack.slice(0, 3).join(" · ")}
-          </span>
+          <span className="truncate font-mono text-xs text-ink-500">{project.stack.slice(0, 3).join(" · ")}</span>
           <Link
             href={`/portofolio/${project.slug}`}
             className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700"
           >
-            Studi kasus
+            {copy.portofolioPage.caseStudyLink}
             <ArrowUpRight className="size-4" aria-hidden />
           </Link>
         </div>

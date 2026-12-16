@@ -7,9 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { CoverImage } from "@/components/ui/cover-image";
 import { formatDate } from "@/lib/format";
+import { getSiteCopy } from "@/lib/i18n";
+import { getServerLocale } from "@/lib/i18n-server";
 import { getPostBySlug } from "@/lib/queries";
-
-export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -30,9 +30,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function BlogDetailPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+  const [{ slug }, locale] = await Promise.all([params, getServerLocale()]);
   const post = await getPostBySlug(slug);
   if (!post) notFound();
+
+  const copy = getSiteCopy(locale).blogPage;
 
   return (
     <article className="py-12 sm:py-16">
@@ -42,20 +44,20 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
           className="inline-flex items-center gap-2 text-sm font-semibold text-ink-600 transition-colors hover:text-ink-900"
         >
           <ArrowLeft className="size-4" aria-hidden />
-          Kembali ke blog
+          {copy.backToBlog}
         </Link>
 
         <header className="mt-8 border-b border-ink-200 pb-8">
           <div className="flex flex-wrap items-center gap-3 text-sm text-ink-500">
             <time dateTime={post.published_at ?? undefined} className="font-mono">
-              {formatDate(post.published_at)}
+              {formatDate(post.published_at, locale)}
             </time>
             <span aria-hidden className="text-ink-300">
               ·
             </span>
             <span className="inline-flex items-center gap-1 font-mono">
               <Clock className="size-4" aria-hidden />
-              {post.reading_minutes} menit baca
+              {post.reading_minutes} {copy.minReadLong}
             </span>
             <span aria-hidden className="text-ink-300">
               ·
@@ -90,17 +92,12 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
         </div>
 
         <aside className="mt-14 rounded-2xl border border-ink-200 bg-white p-7 sm:p-8">
-          <p className="eyebrow">Diskusi Project</p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-900">
-            Ingin mendiskusikan kebutuhan bisnis Anda?
-          </h2>
-          <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
-            Ceritakan konteksnya lewat formulir kontak. Kami akan membantu memetakan langkah paling masuk akal untuk
-            tim Anda.
-          </p>
+          <p className="eyebrow">{copy.asideEyebrow}</p>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-900">{copy.asideTitle}</h2>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{copy.asideDescription}</p>
           <div className="mt-5">
             <ButtonLink href="/kontak">
-              Hubungi Codeverse Labs
+              {copy.asideCta}
               <ArrowUpRight className="size-4" aria-hidden />
             </ButtonLink>
           </div>

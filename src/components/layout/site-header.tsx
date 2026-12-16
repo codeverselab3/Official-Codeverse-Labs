@@ -5,12 +5,16 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { useLocale } from "@/components/providers/locale-provider";
 import { ButtonLink } from "@/components/ui/button";
-import { site } from "@/config/site";
 import { cn } from "@/lib/format";
+import { getSiteCopy } from "@/lib/i18n";
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { locale } = useLocale();
+  const copy = getSiteCopy(locale);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -41,13 +45,13 @@ export function SiteHeader() {
         scrolled ? "border-ink-200 shadow-[0_1px_12px_rgb(10_26_58/0.05)]" : "border-transparent",
       )}
     >
-      <div className="container-page flex h-[68px] items-center justify-between gap-6">
-        <Link href="/" className="rounded-md" aria-label="Codeverse Labs — Beranda" onClick={() => setOpen(false)}>
+      <div className="container-page flex h-[68px] items-center justify-between gap-4 sm:gap-6">
+        <Link href="/" className="shrink-0 rounded-md" aria-label={copy.header.homeAria} onClick={() => setOpen(false)}>
           <Logo />
         </Link>
 
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-1 md:flex">
-          {site.nav.map((item) => (
+        <nav aria-label={copy.header.mainNavAria} className="hidden items-center gap-1 md:flex">
+          {copy.site.nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -65,23 +69,27 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden items-center gap-2.5 md:flex">
+          <LanguageSwitcher />
           <ButtonLink href="/kontak" size="sm">
-            Mulai project
+            {copy.header.cta}
             <ArrowUpRight className="size-4" aria-hidden />
           </ButtonLink>
         </div>
 
-        <button
-          type="button"
-          className="-mr-2 inline-flex size-11 items-center justify-center rounded-lg text-ink-900 hover:bg-ink-100 md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Tutup menu" : "Buka menu"}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <LanguageSwitcher compact />
+          <button
+            type="button"
+            className="-mr-2 inline-flex size-11 items-center justify-center rounded-lg text-ink-900 hover:bg-ink-100"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? copy.header.closeMenu : copy.header.openMenu}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
+          </button>
+        </div>
       </div>
 
       <div
@@ -89,8 +97,12 @@ export function SiteHeader() {
         hidden={!open}
         className="fixed inset-x-0 top-[68px] bottom-0 z-40 overflow-y-auto border-t border-ink-200 bg-canvas md:hidden"
       >
-        <nav aria-label="Navigasi seluler" className="container-page flex flex-col py-4">
-          {[{ href: "/", label: "Beranda" }, ...site.nav, { href: "/kontak", label: "Kontak" }].map((item) => {
+        <nav aria-label={copy.header.mobileNavAria} className="container-page flex flex-col py-4">
+          {[
+            { href: "/", label: copy.header.homeLabel },
+            ...copy.site.nav,
+            { href: "/kontak", label: copy.header.contactLabel },
+          ].map((item) => {
             const active = item.href === "/" ? pathname === "/" : isActive(item.href);
             return (
               <Link
@@ -108,8 +120,16 @@ export function SiteHeader() {
               </Link>
             );
           })}
-          <ButtonLink href="/kontak" size="lg" className="mt-8 w-full" onClick={() => setOpen(false)}>
-            Mulai project
+
+          <div className="mt-6 flex items-center justify-between rounded-xl border border-ink-200 bg-white px-4 py-3">
+            <span className="text-sm font-semibold text-ink-700">
+              {locale === "en" ? "Language" : "Bahasa"}
+            </span>
+            <LanguageSwitcher />
+          </div>
+
+          <ButtonLink href="/kontak" size="lg" className="mt-5 w-full" onClick={() => setOpen(false)}>
+            {copy.header.cta}
           </ButtonLink>
         </nav>
       </div>

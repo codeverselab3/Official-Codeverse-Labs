@@ -1,4 +1,10 @@
-const dateFormatter = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
+import type { Locale } from "@/lib/i18n";
+
+const dateFormatters: Record<Locale, Intl.DateTimeFormat> = {
+  id: new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }),
+  en: new Intl.DateTimeFormat("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }),
+};
+
 const dateTimeFormatter = new Intl.DateTimeFormat("id-ID", {
   day: "numeric",
   month: "short",
@@ -8,8 +14,8 @@ const dateTimeFormatter = new Intl.DateTimeFormat("id-ID", {
   timeZone: "Asia/Jakarta",
 });
 
-export function formatDate(value: string | null | undefined): string {
-  return value ? dateFormatter.format(new Date(value)) : "—";
+export function formatDate(value: string | null | undefined, locale: Locale = "id"): string {
+  return value ? dateFormatters[locale].format(new Date(value)) : "—";
 }
 
 export function formatDateTime(value: string | null | undefined): string {

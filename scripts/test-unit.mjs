@@ -22,6 +22,7 @@ registerHooks({
 });
 
 const { slugify } = await import("../src/lib/format.ts");
+const { getSiteCopy, parseLocale } = await import("../src/lib/i18n.ts");
 const { buildEmailOrderUrl, buildWhatsappOrderUrl, normalizeWhatsappNumber } = await import(
   "../src/lib/order.ts"
 );
@@ -166,4 +167,24 @@ test("order helpers menormalkan nomor WA lokal dan membentuk link WA & Email ter
   });
   assert.ok(mailUrl.startsWith("mailto:halo@codeverselabs.id?subject="));
   assert.ok(decodeURIComponent(mailUrl).includes("Aplikasi Mobile"));
+
+  const mailUrlEn = buildEmailOrderUrl(
+    "codeverselab3@gmail.com",
+    { name: "Nizar", service: "mobile" },
+    "en",
+  );
+  assert.ok(decodeURIComponent(mailUrlEn).includes("Mobile Application"));
+});
+
+test("i18n parseLocale dan kamus ID/EN konsisten", () => {
+  assert.equal(parseLocale("en"), "en");
+  assert.equal(parseLocale("id"), "id");
+  assert.equal(parseLocale(undefined), "id");
+  assert.equal(parseLocale("jp"), "id");
+
+  const idCopy = getSiteCopy("id");
+  const enCopy = getSiteCopy("en");
+  assert.equal(idCopy.services.length, enCopy.services.length);
+  assert.equal(idCopy.faqs.length, enCopy.faqs.length);
+  assert.notEqual(idCopy.home.heroTitle, enCopy.home.heroTitle);
 });

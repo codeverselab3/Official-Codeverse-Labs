@@ -3,27 +3,18 @@ import Link from "next/link";
 import { ProjectCard } from "@/components/projects/project-card";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { SupabaseNotice } from "@/components/sections/supabase-notice";
-import { categoryLabels } from "@/config/site";
 import { isSupabaseConfigured } from "@/lib/env";
 import { cn } from "@/lib/format";
+import { getSiteCopy } from "@/lib/i18n";
+import { getServerLocale } from "@/lib/i18n-server";
 import { getProjects } from "@/lib/queries";
 import type { ProjectCategory } from "@/lib/types";
-
-export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Portofolio",
   description:
     "Kumpulan studi kasus web app, aplikasi mobile Android & PWA, sistem bisnis custom, dan AI yang dikembangkan oleh Codeverse Labs.",
 };
-
-const categories: { key?: ProjectCategory; label: string }[] = [
-  { label: "Semua" },
-  { key: "web", label: categoryLabels.web },
-  { key: "mobile", label: categoryLabels.mobile },
-  { key: "system", label: categoryLabels.system },
-  { key: "ai", label: categoryLabels.ai },
-];
 
 function parseCategory(value?: string): ProjectCategory | undefined {
   if (value === "web" || value === "mobile" || value === "system" || value === "ai") return value;
@@ -35,26 +26,32 @@ export default async function PortofolioPage({
 }: {
   searchParams: Promise<{ kategori?: string }>;
 }) {
-  const { kategori } = await searchParams;
+  const [{ kategori }, locale] = await Promise.all([searchParams, getServerLocale()]);
+  const copy = getSiteCopy(locale);
   const activeCategory = parseCategory(kategori);
   const projects = await getProjects(activeCategory);
+
+  const categories: { key?: ProjectCategory; label: string }[] = [
+    { label: copy.portofolioPage.allLabel },
+    { key: "web", label: copy.categories.web },
+    { key: "mobile", label: copy.categories.mobile },
+    { key: "system", label: copy.categories.system },
+    { key: "ai", label: copy.categories.ai },
+  ];
 
   return (
     <>
       <section className="border-b border-ink-200 bg-blueprint py-12 sm:py-16">
         <div className="container-page">
           <div className="max-w-3xl">
-            <p className="eyebrow">Portofolio</p>
+            <p className="eyebrow">{copy.portofolioPage.eyebrow}</p>
             <h1 className="mt-3 text-3xl leading-[1.12] font-extrabold tracking-tight text-ink-900 text-balance sm:text-4xl lg:text-[2.75rem]">
-              Karya nyata dan studi kasus teknis.
+              {copy.portofolioPage.title}
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-ink-600 sm:text-lg">
-              Setiap project mendokumentasikan masalah yang dihadapi, keputusan arsitektur yang diambil, serta hasil
-              yang terukur.
-            </p>
+            <p className="mt-4 text-base leading-relaxed text-ink-600 sm:text-lg">{copy.portofolioPage.description}</p>
           </div>
 
-          <nav aria-label="Filter kategori portofolio" className="mt-8 flex flex-wrap gap-2">
+          <nav aria-label={copy.portofolioPage.filterAria} className="mt-8 flex flex-wrap gap-2">
             {categories.map((cat) => {
               const isSelected = activeCategory === cat.key;
               return (
@@ -80,18 +77,16 @@ export default async function PortofolioPage({
       <section className="py-14 sm:py-16">
         <div className="container-page">
           {!isSupabaseConfigured ? (
-            <SupabaseNotice context="Daftar Portofolio" />
+            <SupabaseNotice context={copy.portofolioPage.eyebrow} locale={locale} />
           ) : projects.length === 0 ? (
             <div className="rounded-2xl border border-ink-200 bg-white p-10 text-center">
               <p className="text-lg font-bold text-ink-900">
                 {activeCategory
-                  ? `Belum ada studi kasus di kategori ${categoryLabels[activeCategory]}.`
-                  : "Belum ada studi kasus yang dipublikasikan."}
+                  ? copy.portofolioPage.emptyCategory(copy.categories[activeCategory])
+                  : copy.portofolioPage.emptyAll}
               </p>
               <p className="mt-2 text-sm text-ink-600">
-                {activeCategory
-                  ? "Coba pilih kategori lain atau tambahkan project melalui panel admin."
-                  : "Tambahkan project melalui dashboard admin atau jalankan supabase/seed.sql."}
+                {activeCategory ? copy.portofolioPage.emptyCategoryHint : copy.portofolioPage.emptyAllHint}
               </p>
             </div>
           ) : (
@@ -100,6 +95,7 @@ export default async function PortofolioPage({
                 <ProjectCard
                   key={project.id}
                   project={project}
+                  locale={locale}
                   wide={idx === 0 && projects.length >= 3 && projects.length % 2 === 1}
                 />
               ))}
@@ -108,7 +104,7 @@ export default async function PortofolioPage({
         </div>
       </section>
 
-      <CtaBanner />
+      <CtaBanner locale={locale} />
     </>
   );
 }

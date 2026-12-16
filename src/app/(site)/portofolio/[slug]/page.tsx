@@ -7,10 +7,9 @@ import { ProjectCover } from "@/components/projects/project-cover";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
-import { categoryLabels } from "@/config/site";
+import { getSiteCopy } from "@/lib/i18n";
+import { getServerLocale } from "@/lib/i18n-server";
 import { getAdjacentProjects, getProjectBySlug } from "@/lib/queries";
-
-export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -21,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: project.title,
     description: project.summary,
     openGraph: {
-      title: `${project.title} · Studi Kasus Codeverse Labs`,
+      title: `${project.title} · Codeverse Labs`,
       description: project.summary,
       ...(project.cover_url ? { images: [{ url: project.cover_url }] } : {}),
     },
@@ -29,10 +28,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ProjectDetailPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+  const [{ slug }, locale] = await Promise.all([params, getServerLocale()]);
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
 
+  const copy = getSiteCopy(locale);
   const related = await getAdjacentProjects(project.slug, 2);
 
   return (
@@ -44,13 +44,13 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             className="inline-flex items-center gap-2 text-sm font-semibold text-ink-600 transition-colors hover:text-ink-900"
           >
             <ArrowLeft className="size-4" aria-hidden />
-            Kembali ke portofolio
+            {copy.portofolioPage.backToPortfolio}
           </Link>
 
           <header className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="min-w-0 lg:col-span-8">
               <div className="flex flex-wrap items-center gap-2.5">
-                <Badge tone="brand">{categoryLabels[project.category]}</Badge>
+                <Badge tone="brand">{copy.categories[project.category]}</Badge>
                 {project.year ? <Badge mono>{project.year}</Badge> : null}
                 {project.client ? <span className="text-sm font-medium text-ink-600">{project.client}</span> : null}
               </div>
@@ -69,12 +69,12 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                   rel="noopener noreferrer"
                   className="inline-flex h-11 items-center gap-2 rounded-lg border border-ink-200 bg-white px-5 text-[15px] font-semibold text-ink-900 transition-colors hover:border-ink-300 hover:bg-ink-50"
                 >
-                  Kunjungi aplikasi
+                  {copy.portofolioPage.visitApp}
                   <ExternalLink className="size-4" aria-hidden />
                 </a>
               ) : null}
               <ButtonLink href={`/kontak?layanan=${project.category === "ai" ? "system" : project.category}`}>
-                Bangun sistem serupa
+                {copy.portofolioPage.buildSimilar}
                 <ArrowUpRight className="size-4" aria-hidden />
               </ButtonLink>
             </div>
@@ -109,7 +109,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               {project.challenge ? (
                 <section className="rounded-2xl border border-ink-200 bg-white p-7 sm:p-8">
                   <h2 className="font-mono text-xs font-semibold tracking-[0.14em] text-brand-600 uppercase">
-                    Tantangan
+                    {copy.portofolioPage.challengeTitle}
                   </h2>
                   <p className="mt-3 text-base leading-relaxed whitespace-pre-line text-ink-700">{project.challenge}</p>
                 </section>
@@ -118,7 +118,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               {project.solution ? (
                 <section className="rounded-2xl border border-ink-200 bg-white p-7 sm:p-8">
                   <h2 className="font-mono text-xs font-semibold tracking-[0.14em] text-brand-600 uppercase">
-                    Pendekatan &amp; Solusi
+                    {copy.portofolioPage.solutionTitle}
                   </h2>
                   <p className="mt-3 text-base leading-relaxed whitespace-pre-line text-ink-700">{project.solution}</p>
                 </section>
@@ -128,7 +128,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <aside className="min-w-0 lg:col-span-4">
               <div className="rounded-2xl border border-ink-200 bg-white p-6">
                 <h2 className="font-mono text-xs font-semibold tracking-[0.14em] text-ink-500 uppercase">
-                  Teknologi yang Digunakan
+                  {copy.portofolioPage.stackTitle}
                 </h2>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
@@ -147,21 +147,21 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         <section className="border-t border-ink-200 bg-white py-16 sm:py-20">
           <div className="container-page">
             <div className="flex items-center justify-between gap-4">
-              <h2 className="text-2xl font-bold tracking-tight text-ink-900">Studi kasus lainnya</h2>
+              <h2 className="text-2xl font-bold tracking-tight text-ink-900">{copy.portofolioPage.moreStudies}</h2>
               <Link href="/portofolio" className="text-sm font-semibold text-brand-600 hover:text-brand-700">
-                Lihat semua →
+                {copy.portofolioPage.viewAll}
               </Link>
             </div>
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               {related.map((item) => (
-                <ProjectCard key={item.id} project={item} />
+                <ProjectCard key={item.id} project={item} locale={locale} />
               ))}
             </div>
           </div>
         </section>
       ) : null}
 
-      <CtaBanner />
+      <CtaBanner locale={locale} />
     </>
   );
 }

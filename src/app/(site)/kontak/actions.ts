@@ -1,6 +1,7 @@
 "use server";
 
 import { isSupabaseConfigured } from "@/lib/env";
+import { parseLocale } from "@/lib/i18n";
 import { sendLeadNotificationEmail } from "@/lib/mailer";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { FormState } from "@/lib/types";
@@ -12,11 +13,16 @@ function str(formData: FormData, key: string): string {
 }
 
 export async function submitLeadAction(_prevState: FormState, formData: FormData): Promise<FormState> {
+  const locale = parseLocale(str(formData, "locale"));
+  const isEn = locale === "en";
+
   // Honeypot anti-bot sederhana (field tersembunyi untuk manusia).
   if (str(formData, "website_url").trim() !== "") {
     return {
       status: "error",
-      message: "Pengajuan tidak dapat diproses. Silakan muat ulang halaman dan coba lagi.",
+      message: isEn
+        ? "Submission could not be processed. Please refresh the page and try again."
+        : "Pengajuan tidak dapat diproses. Silakan muat ulang halaman dan coba lagi.",
     };
   }
 
@@ -35,7 +41,7 @@ export async function submitLeadAction(_prevState: FormState, formData: FormData
   if (!parsed.success) {
     return {
       status: "error",
-      message: "Periksa kembali data yang Anda isi.",
+      message: isEn ? "Please check the highlighted fields below." : "Periksa kembali data yang Anda isi.",
       fieldErrors: flattenFieldErrors(parsed.error),
       values: raw,
     };
@@ -44,8 +50,9 @@ export async function submitLeadAction(_prevState: FormState, formData: FormData
   if (!isSupabaseConfigured) {
     return {
       status: "error",
-      message:
-        "Konfigurasi Supabase belum diisi di .env.local. Aktifkan database terlebih dahulu agar formulir dapat menyimpan pengajuan.",
+      message: isEn
+        ? "Supabase credentials are not configured yet. Please enable the database first so inquiries can be saved."
+        : "Konfigurasi Supabase belum diisi di .env.local. Aktifkan database terlebih dahulu agar formulir dapat menyimpan pengajuan.",
       values: raw,
     };
   }
@@ -54,7 +61,7 @@ export async function submitLeadAction(_prevState: FormState, formData: FormData
   if (!supabase) {
     return {
       status: "error",
-      message: "Koneksi ke database tidak tersedia saat ini.",
+      message: isEn ? "Database connection is temporarily unavailable." : "Koneksi ke database tidak tersedia saat ini.",
       values: raw,
     };
   }
@@ -74,14 +81,17 @@ export async function submitLeadAction(_prevState: FormState, formData: FormData
     if (error.message.includes("rate_limited")) {
       return {
         status: "error",
-        message:
-          "Anda baru saja mengirim beberapa permintaan dengan email ini. Mohon tunggu 10 menit sebelum mengirim ulang.",
+        message: isEn
+          ? "You recently submitted multiple inquiries with this email. Please wait 10 minutes before trying again."
+          : "Anda baru saja mengirim beberapa permintaan dengan email ini. Mohon tunggu 10 menit sebelum mengirim ulang.",
         values: raw,
       };
     }
     return {
       status: "error",
-      message: "Terjadi kendala saat menyimpan pesan Anda. Silakan coba lagi sebentar lagi.",
+      message: isEn
+        ? "We could not save your inquiry right now. Please try again shortly."
+        : "Terjadi kendala saat menyimpan pesan Anda. Silakan coba lagi sebentar lagi.",
       values: raw,
     };
   }
@@ -93,7 +103,11 @@ export async function submitLeadAction(_prevState: FormState, formData: FormData
     emailNotified: mailResult.sent,
     values: raw,
     message: mailResult.sent
-      ? "Terima kasih! Permintaan project Anda sudah tersimpan di sistem dan diteruskan langsung ke email resmi kami."
-      : "Terima kasih! Permintaan project Anda sudah masuk ke sistem kami dan akan ditinjau dalam 1×24 jam hari kerja.",
+      ? isEn
+        ? "Thank you! Your project inquiry has been saved and forwarded directly to our official studio email."
+        : "Terima kasih! Permintaan project Anda sudah tersimpan di sistem dan diteruskan langsung ke email resmi kami."
+      : isEn
+        ? "Thank you! Your project inquiry has been received and will be reviewed within 1 business day."
+        : "Terima kasih! Permintaan project Anda sudah masuk ke sistem kami dan akan ditinjau dalam 1×24 jam hari kerja.",
   };
 }

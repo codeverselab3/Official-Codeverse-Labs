@@ -1,4 +1,4 @@
-import { optionLabel } from "@/config/site";
+import { localizedOptionLabel, type Locale } from "@/lib/i18n";
 
 export type OrderDetails = {
   name?: string;
@@ -10,23 +10,35 @@ export type OrderDetails = {
   message?: string;
 };
 
-function buildOrderMessage(details?: OrderDetails): string {
-  if (!details) {
-    return "Halo Codeverse Labs, saya ingin konsultasi dan order pembuatan website/aplikasi. Boleh dibantu info alur dan estimasinya?";
+function buildOrderMessage(details?: OrderDetails, locale: Locale = "id"): string {
+  const isEn = locale === "en";
+  const fallback = isEn
+    ? "Hello Codeverse Labs, I would like to discuss and order a custom website or application. Could you share the process and an initial estimate?"
+    : "Halo Codeverse Labs, saya ingin konsultasi dan order pembuatan website/aplikasi. Boleh dibantu info alur dan estimasinya?";
+
+  if (!details) return fallback;
+
+  const lines = [
+    isEn
+      ? "Hello Codeverse Labs, I would like to order / discuss a project:"
+      : "Halo Codeverse Labs, saya ingin order / diskusi project:",
+    "",
+  ];
+  if (details.name?.trim()) lines.push(`${isEn ? "Name" : "Nama"}: ${details.name.trim()}`);
+  if (details.company?.trim()) lines.push(`${isEn ? "Company" : "Perusahaan"}: ${details.company.trim()}`);
+  if (details.phone?.trim()) lines.push(`${isEn ? "Phone" : "Telepon"}: ${details.phone.trim()}`);
+  if (details.service) lines.push(`${isEn ? "Service" : "Layanan"}: ${localizedOptionLabel("service", details.service, locale)}`);
+  if (details.budget) {
+    lines.push(`${isEn ? "Estimated Budget" : "Perkiraan Anggaran"}: ${localizedOptionLabel("budget", details.budget, locale)}`);
+  }
+  if (details.timeline) {
+    lines.push(`${isEn ? "Target Timeline" : "Target Waktu"}: ${localizedOptionLabel("timeline", details.timeline, locale)}`);
   }
 
-  const lines = ["Halo Codeverse Labs, saya ingin order / diskusi project:", ""];
-  if (details.name?.trim()) lines.push(`Nama: ${details.name.trim()}`);
-  if (details.company?.trim()) lines.push(`Perusahaan: ${details.company.trim()}`);
-  if (details.phone?.trim()) lines.push(`Telepon: ${details.phone.trim()}`);
-  if (details.service) lines.push(`Layanan: ${optionLabel("service", details.service)}`);
-  if (details.budget) lines.push(`Perkiraan Anggaran: ${optionLabel("budget", details.budget)}`);
-  if (details.timeline) lines.push(`Target Waktu: ${optionLabel("timeline", details.timeline)}`);
-
   if (details.message?.trim()) {
-    lines.push("", "Kebutuhan project:", details.message.trim());
+    lines.push("", isEn ? "Project details:" : "Kebutuhan project:", details.message.trim());
   } else if (lines.length <= 2) {
-    return "Halo Codeverse Labs, saya ingin konsultasi dan order pembuatan website/aplikasi. Boleh dibantu info alur dan estimasinya?";
+    return fallback;
   }
 
   return lines.join("\n");
@@ -39,16 +51,23 @@ export function normalizeWhatsappNumber(raw: string): string {
   return digits;
 }
 
-export function buildWhatsappOrderUrl(whatsappNumber: string, details?: OrderDetails): string {
+export function buildWhatsappOrderUrl(
+  whatsappNumber: string,
+  details?: OrderDetails,
+  locale: Locale = "id",
+): string {
   const normalized = normalizeWhatsappNumber(whatsappNumber);
   if (!normalized) return "";
-  return `https://wa.me/${normalized}?text=${encodeURIComponent(buildOrderMessage(details))}`;
+  return `https://wa.me/${normalized}?text=${encodeURIComponent(buildOrderMessage(details, locale))}`;
 }
 
-export function buildEmailOrderUrl(email: string, details?: OrderDetails): string {
+export function buildEmailOrderUrl(email: string, details?: OrderDetails, locale: Locale = "id"): string {
   const cleanEmail = email.trim();
   if (!cleanEmail) return "";
-  const serviceText = details?.service ? ` (${optionLabel("service", details.service)})` : "";
-  const subject = `Order / Konsultasi Project Codeverse Labs${serviceText}`;
-  return `mailto:${cleanEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildOrderMessage(details))}`;
+  const serviceText = details?.service ? ` (${localizedOptionLabel("service", details.service, locale)})` : "";
+  const subject =
+    locale === "en"
+      ? `Project Inquiry / Order — Codeverse Labs${serviceText}`
+      : `Order / Konsultasi Project Codeverse Labs${serviceText}`;
+  return `mailto:${cleanEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildOrderMessage(details, locale))}`;
 }

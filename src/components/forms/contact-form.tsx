@@ -3,9 +3,10 @@
 import { useActionState, useState } from "react";
 import { AlertCircle, CheckCircle2, Mail, MessageCircle } from "lucide-react";
 import { submitLeadAction } from "@/app/(site)/kontak/actions";
+import { useLocale } from "@/components/providers/locale-provider";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { leadOptions } from "@/config/site";
+import { getSiteCopy } from "@/lib/i18n";
 import { buildEmailOrderUrl, buildWhatsappOrderUrl, type OrderDetails } from "@/lib/order";
 import { initialFormState } from "@/lib/types";
 
@@ -20,6 +21,10 @@ export function ContactForm({
   contactEmail?: string;
   contactWhatsapp?: string;
 }) {
+  const { locale } = useLocale();
+  const copy = getSiteCopy(locale);
+  const f = copy.kontakPage.form;
+
   const [state, action] = useActionState(submitLeadAction, initialFormState);
   const v = state.values ?? {};
 
@@ -33,12 +38,12 @@ export function ContactForm({
     message: v.message ?? "",
   });
 
-  const waOrderUrl = contactWhatsapp ? buildWhatsappOrderUrl(contactWhatsapp, draft) : "";
-  const emailOrderUrl = contactEmail ? buildEmailOrderUrl(contactEmail, draft) : "";
+  const waOrderUrl = contactWhatsapp ? buildWhatsappOrderUrl(contactWhatsapp, draft, locale) : "";
+  const emailOrderUrl = contactEmail ? buildEmailOrderUrl(contactEmail, draft, locale) : "";
 
   if (state.status === "success") {
-    const submittedWa = contactWhatsapp ? buildWhatsappOrderUrl(contactWhatsapp, state.values ?? draft) : "";
-    const submittedEmail = contactEmail ? buildEmailOrderUrl(contactEmail, state.values ?? draft) : "";
+    const submittedWa = contactWhatsapp ? buildWhatsappOrderUrl(contactWhatsapp, state.values ?? draft, locale) : "";
+    const submittedEmail = contactEmail ? buildEmailOrderUrl(contactEmail, state.values ?? draft, locale) : "";
 
     return (
       <div
@@ -49,7 +54,7 @@ export function ContactForm({
           <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-success-600" aria-hidden />
           <div className="space-y-4">
             <div>
-              <h2 className="text-xl font-bold text-ink-900">Permintaan project terkirim</h2>
+              <h2 className="text-xl font-bold text-ink-900">{f.successTitle}</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-ink-700">{state.message}</p>
             </div>
 
@@ -63,7 +68,7 @@ export function ContactForm({
                     className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700"
                   >
                     <MessageCircle className="size-4" aria-hidden />
-                    Lanjutkan via WhatsApp
+                    {f.continueWhatsapp}
                   </a>
                 ) : null}
                 {submittedEmail ? (
@@ -72,7 +77,7 @@ export function ContactForm({
                     className="inline-flex h-10 items-center gap-2 rounded-lg border border-ink-200 bg-white px-4 text-sm font-semibold text-ink-900 hover:bg-ink-50"
                   >
                     <Mail className="size-4 text-brand-600" aria-hidden />
-                    Kirim salinan via Email
+                    {f.sendEmailCopy}
                   </a>
                 ) : null}
               </div>
@@ -83,7 +88,7 @@ export function ContactForm({
               onClick={() => window.location.reload()}
               className="block text-sm font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-800"
             >
-              Kirim permintaan lain
+              {f.submitAnother}
             </button>
           </div>
         </div>
@@ -100,12 +105,17 @@ export function ContactForm({
       noValidate
       className="space-y-6 rounded-2xl border border-ink-200 bg-white p-6 sm:p-8"
     >
+      <input type="hidden" name="locale" value={locale} />
+
       {!supabaseReady ? (
         <div className="flex items-start gap-3 rounded-xl border border-warning-600/25 bg-warning-50 p-4 text-sm text-ink-800">
           <AlertCircle className="mt-0.5 size-5 shrink-0 text-warning-600" aria-hidden />
           <p>
-            Formulir terhubung ke Supabase. Isi <code className="font-mono text-xs">.env.local</code> terlebih dahulu
-            agar pengiriman tersimpan ke tabel <code className="font-mono text-xs">leads</code>.
+            {f.supabaseNoticeBefore}
+            <code className="font-mono text-xs">.env.local</code>
+            {f.supabaseNoticeMiddle}
+            <code className="font-mono text-xs">leads</code>
+            {f.supabaseNoticeAfter}
           </p>
         </div>
       ) : null}
@@ -127,53 +137,53 @@ export function ContactForm({
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Nama lengkap" htmlFor="name" required error={err.name?.[0]}>
+        <Field label={f.nameLabel} htmlFor="name" required error={err.name?.[0]}>
           <Input
             id="name"
             name="name"
             type="text"
             required
             autoComplete="name"
-            placeholder="Contoh: Rina Kartika"
+            placeholder={f.namePlaceholder}
             defaultValue={v.name ?? ""}
             onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
             hasError={Boolean(err.name?.[0])}
           />
         </Field>
 
-        <Field label="Email aktif" htmlFor="email" required error={err.email?.[0]}>
+        <Field label={f.emailLabel} htmlFor="email" required error={err.email?.[0]}>
           <Input
             id="email"
             name="email"
             type="email"
             required
             autoComplete="email"
-            placeholder="rina@perusahaan.co.id"
+            placeholder={f.emailPlaceholder}
             defaultValue={v.email ?? ""}
             hasError={Boolean(err.email?.[0])}
           />
         </Field>
 
-        <Field label="WhatsApp / Telepon" htmlFor="phone" hint="Opsional — agar kami bisa cepat follow up" error={err.phone?.[0]}>
+        <Field label={f.phoneLabel} htmlFor="phone" hint={f.phoneHint} error={err.phone?.[0]}>
           <Input
             id="phone"
             name="phone"
             type="tel"
             autoComplete="tel"
-            placeholder="0812xxxxxxxx"
+            placeholder={f.phonePlaceholder}
             defaultValue={v.phone ?? ""}
             onChange={(e) => setDraft((d) => ({ ...d, phone: e.target.value }))}
             hasError={Boolean(err.phone?.[0])}
           />
         </Field>
 
-        <Field label="Perusahaan / Organisasi" htmlFor="company" hint="Opsional" error={err.company?.[0]}>
+        <Field label={f.companyLabel} htmlFor="company" hint={f.companyHint} error={err.company?.[0]}>
           <Input
             id="company"
             name="company"
             type="text"
             autoComplete="organization"
-            placeholder="PT / CV / Brand"
+            placeholder={f.companyPlaceholder}
             defaultValue={v.company ?? ""}
             onChange={(e) => setDraft((d) => ({ ...d, company: e.target.value }))}
             hasError={Boolean(err.company?.[0])}
@@ -182,7 +192,13 @@ export function ContactForm({
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        <Field label="Layanan" htmlFor="service" required error={err.service?.[0]} className="sm:col-span-2 xl:col-span-1">
+        <Field
+          label={f.serviceLabel}
+          htmlFor="service"
+          required
+          error={err.service?.[0]}
+          className="sm:col-span-2 xl:col-span-1"
+        >
           <Select
             id="service"
             name="service"
@@ -191,7 +207,7 @@ export function ContactForm({
             onChange={(e) => setDraft((d) => ({ ...d, service: e.target.value }))}
             hasError={Boolean(err.service?.[0])}
           >
-            {leadOptions.service.map((opt) => (
+            {copy.leadOptions.service.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>
@@ -199,7 +215,7 @@ export function ContactForm({
           </Select>
         </Field>
 
-        <Field label="Perkiraan anggaran" htmlFor="budget" required error={err.budget?.[0]}>
+        <Field label={f.budgetLabel} htmlFor="budget" required error={err.budget?.[0]}>
           <Select
             id="budget"
             name="budget"
@@ -208,7 +224,7 @@ export function ContactForm({
             onChange={(e) => setDraft((d) => ({ ...d, budget: e.target.value }))}
             hasError={Boolean(err.budget?.[0])}
           >
-            {leadOptions.budget.map((opt) => (
+            {copy.leadOptions.budget.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>
@@ -216,7 +232,7 @@ export function ContactForm({
           </Select>
         </Field>
 
-        <Field label="Target waktu" htmlFor="timeline" required error={err.timeline?.[0]}>
+        <Field label={f.timelineLabel} htmlFor="timeline" required error={err.timeline?.[0]}>
           <Select
             id="timeline"
             name="timeline"
@@ -225,7 +241,7 @@ export function ContactForm({
             onChange={(e) => setDraft((d) => ({ ...d, timeline: e.target.value }))}
             hasError={Boolean(err.timeline?.[0])}
           >
-            {leadOptions.timeline.map((opt) => (
+            {copy.leadOptions.timeline.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>
@@ -234,19 +250,13 @@ export function ContactForm({
         </Field>
       </div>
 
-      <Field
-        label="Ringkasan kebutuhan project"
-        htmlFor="message"
-        required
-        hint="Ceritakan masalah yang ingin diselesaikan, siapa penggunanya, dan fitur utama (minimal 20 karakter)."
-        error={err.message?.[0]}
-      >
+      <Field label={f.messageLabel} htmlFor="message" required hint={f.messageHint} error={err.message?.[0]}>
         <Textarea
           id="message"
           name="message"
           required
           rows={5}
-          placeholder="Contoh: Kami butuh web app inventaris untuk 3 gudang dengan hak akses admin, petugas gudang, dan laporan keluar-masuk barang..."
+          placeholder={f.messagePlaceholder}
           defaultValue={v.message ?? ""}
           onChange={(e) => setDraft((d) => ({ ...d, message: e.target.value }))}
           hasError={Boolean(err.message?.[0])}
@@ -255,17 +265,15 @@ export function ContactForm({
 
       <div className="flex flex-col gap-4 border-t border-ink-100 pt-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-ink-500">
-            Data Anda hanya digunakan untuk menindaklanjuti diskusi project.
-          </p>
-          <SubmitButton size="lg" pendingLabel="Mengirim pengajuan…">
-            Kirim permintaan project
+          <p className="text-xs text-ink-500">{f.privacyNote}</p>
+          <SubmitButton size="lg" pendingLabel={f.submittingLabel}>
+            {f.submitLabel}
           </SubmitButton>
         </div>
 
         {waOrderUrl || emailOrderUrl ? (
           <div className="flex flex-wrap items-center gap-2.5 border-t border-ink-100 pt-4">
-            <span className="text-xs font-medium text-ink-500">Atau order langsung dengan detail di atas:</span>
+            <span className="text-xs font-medium text-ink-500">{f.directOrderPrompt}</span>
             {waOrderUrl ? (
               <a
                 href={waOrderUrl}
@@ -274,7 +282,7 @@ export function ContactForm({
                 className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-ink-200 bg-canvas px-3.5 text-xs font-semibold text-ink-900 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
               >
                 <MessageCircle className="size-3.5 text-brand-600" aria-hidden />
-                Order via WhatsApp
+                {copy.kontakPage.orderWhatsapp}
               </a>
             ) : null}
             {emailOrderUrl ? (
@@ -283,7 +291,7 @@ export function ContactForm({
                 className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-ink-200 bg-canvas px-3.5 text-xs font-semibold text-ink-900 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
               >
                 <Mail className="size-3.5 text-brand-600" aria-hidden />
-                Order via Email
+                {copy.kontakPage.orderEmail}
               </a>
             ) : null}
           </div>
