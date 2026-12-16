@@ -31,7 +31,7 @@ export function LoginForm({ initialBanner }: { initialBanner?: string | null }) 
           type="email"
           required
           autoComplete="email"
-          placeholder="admin@codeverselabs.id"
+          placeholder="codeverselab3@gmail.com"
           defaultValue={state.values?.email ?? ""}
           hasError={Boolean(err.email?.[0])}
         />
