@@ -74,40 +74,40 @@ const homeCopy: Record<Locale, HomeCopy> = {
     },
     build: {
       eyebrow: "What We Build",
-      title: "Three ways we turn ideas into technology.",
+      title: "We build products, systems, and what comes next.",
       description:
-        "We create technology of our own and help others build theirs. The work is not limited to one field of software.",
+        "Our own technology, the platforms we run, and the research that feeds both. The work is not limited to one field of software.",
       items: [
         {
           number: "01",
-          title: "Our Products",
+          title: "Products",
           tagline: "Technology built from our own ideas.",
           description:
-            "Digital products, platforms, and applications designed and developed independently by Codeverse Labs.",
-          tags: ["Digital products", "Platforms", "Applications"],
+            "Digital products and applications designed, developed, and owned by Codeverse Labs.",
+          tags: ["Digital products", "Applications", "Ownership"],
         },
         {
           number: "02",
-          title: "Custom Solutions",
-          tagline: "Your challenges. Thoughtfully engineered.",
+          title: "Platforms",
+          tagline: "Systems that do real work.",
           description:
-            "Technology built around the needs of businesses, organizations, institutions, and individuals.",
+            "Operational platforms, business systems, and infrastructure engineered for teams that depend on them.",
           tags: ["Web apps", "Mobile apps", "Business systems", "Automation", "Infrastructure"],
         },
         {
           number: "03",
-          title: "Research & Innovation",
+          title: "Research",
           tagline: "Exploring what technology can become.",
           description:
-            "Experiments, exploration, and new ideas that push our technology and our thinking forward.",
+            "Experiments and new ideas that push our products and our thinking forward.",
           tags: ["Experiments", "Prototypes", "New technology"],
         },
       ],
     },
     work: {
       eyebrow: "Selected Work",
-      title: "Things we have built.",
-      description: "Real products and systems, documented as case studies.",
+      title: "What we've shipped.",
+      description: "Products and systems in the world, documented as case studies.",
       allLink: "View all work",
       detailLink: "View case study",
       emptyTitle: "Selected work is being prepared.",
@@ -115,9 +115,9 @@ const homeCopy: Record<Locale, HomeCopy> = {
     },
     process: {
       eyebrow: "How We Work",
-      title: "A clear path from idea to evolution.",
+      title: "From first sketch to shipped product.",
       description:
-        "Every engagement follows the same disciplined rhythm, adapted to the problem at hand.",
+        "The same disciplined rhythm on every build, adapted to the problem at hand.",
       steps: [
         { title: "Discover", description: "Understanding the problem and exploring possibilities." },
         { title: "Design", description: "Planning the experience and defining the right solution." },
@@ -127,7 +127,7 @@ const homeCopy: Record<Locale, HomeCopy> = {
     },
     principles: {
       eyebrow: "Our Principles",
-      title: "What guides the work.",
+      title: "What we build by.",
       items: [
         {
           title: "Purpose Before Technology",
@@ -174,40 +174,40 @@ const homeCopy: Record<Locale, HomeCopy> = {
     },
     build: {
       eyebrow: "Yang Kami Bangun",
-      title: "Tiga cara kami mengubah ide menjadi teknologi.",
+      title: "Kami membangun produk, sistem, dan apa yang datang berikutnya.",
       description:
-        "Kami menciptakan teknologi sendiri sekaligus membantu pihak lain membangun milik mereka. Fokus kami tidak terbatas pada satu bidang software.",
+        "Teknologi milik kami, platform yang kami jalankan, dan riset yang menopang keduanya. Fokus kami tidak terbatas pada satu bidang software.",
       items: [
         {
           number: "01",
-          title: "Produk Kami",
+          title: "Produk",
           tagline: "Teknologi yang lahir dari ide kami sendiri.",
           description:
-            "Produk digital, platform, dan aplikasi yang dirancang serta dikembangkan secara mandiri oleh Codeverse Labs.",
-          tags: ["Produk digital", "Platform", "Aplikasi"],
+            "Produk digital dan aplikasi yang dirancang, dikembangkan, dan dimiliki oleh Codeverse Labs.",
+          tags: ["Produk digital", "Aplikasi", "Kepemilikan"],
         },
         {
           number: "02",
-          title: "Solusi Custom",
-          tagline: "Tantangan Anda. Dirancang dengan matang.",
+          title: "Platform",
+          tagline: "Sistem yang benar-benar bekerja.",
           description:
-            "Teknologi yang dibangun sesuai kebutuhan bisnis, organisasi, institusi, dan individu.",
+            "Platform operasional, sistem bisnis, dan infrastruktur yang dibangun untuk tim yang bergantung padanya.",
           tags: ["Web app", "Aplikasi mobile", "Sistem bisnis", "Otomasi", "Infrastruktur"],
         },
         {
           number: "03",
-          title: "Riset & Inovasi",
+          title: "Riset",
           tagline: "Mengeksplorasi kemungkinan teknologi berikutnya.",
           description:
-            "Eksperimen, eksplorasi, dan ide baru yang mendorong teknologi serta cara berpikir kami lebih jauh.",
+            "Eksperimen dan ide baru yang mendorong produk serta cara berpikir kami lebih jauh.",
           tags: ["Eksperimen", "Prototipe", "Teknologi baru"],
         },
       ],
     },
     work: {
       eyebrow: "Karya Pilihan",
-      title: "Hal-hal yang telah kami bangun.",
-      description: "Produk dan sistem nyata, didokumentasikan sebagai studi kasus.",
+      title: "Yang sudah kami rilis.",
+      description: "Produk dan sistem yang sudah dipakai, didokumentasikan sebagai studi kasus.",
       allLink: "Lihat semua karya",
       detailLink: "Lihat studi kasus",
       emptyTitle: "Karya pilihan sedang disiapkan.",
@@ -215,9 +215,9 @@ const homeCopy: Record<Locale, HomeCopy> = {
     },
     process: {
       eyebrow: "Cara Kami Bekerja",
-      title: "Jalur yang jelas dari ide hingga evolusi.",
+      title: "Dari sketsa pertama hingga produk yang dirilis.",
       description:
-        "Setiap pekerjaan mengikuti ritme yang sama, disesuaikan dengan masalah yang dihadapi.",
+        "Ritme kerja yang sama di setiap pembangunan, disesuaikan dengan masalah yang dihadapi.",
       steps: [
         { title: "Discover", description: "Memahami masalah dan mengeksplorasi kemungkinan." },
         { title: "Design", description: "Merancang pengalaman dan menentukan solusi yang tepat." },
@@ -227,7 +227,7 @@ const homeCopy: Record<Locale, HomeCopy> = {
     },
     principles: {
       eyebrow: "Prinsip Kami",
-      title: "Yang memandu setiap pekerjaan.",
+      title: "Yang kami pegang saat membangun.",
       items: [
         {
           title: "Tujuan Sebelum Teknologi",
