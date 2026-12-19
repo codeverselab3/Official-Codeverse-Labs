@@ -240,10 +240,11 @@ const copyByLocale: Record<Locale, SiteCopy> = {
       locationRemote: "Indonesia (bekerja secara remote & kolaboratif)",
       hours: "Senin–Jumat, 09.00–17.00 WIB",
       nav: [
-        { href: "/layanan", label: "Layanan" },
-        { href: "/portofolio", label: "Portofolio" },
+        { href: "/", label: "Beranda" },
+        { href: "/layanan", label: "Yang Kami Bangun" },
+        { href: "/portofolio", label: "Karya Kami" },
         { href: "/tentang", label: "Tentang" },
-        { href: "/blog", label: "Blog" },
+        { href: "/kontak", label: "Kontak" },
       ],
     },
     skipToContent: "Lewati ke konten",
@@ -255,7 +256,7 @@ const copyByLocale: Record<Locale, SiteCopy> = {
       closeMenu: "Tutup menu",
       homeLabel: "Beranda",
       contactLabel: "Kontak",
-      cta: "Mulai project",
+      cta: "Mulai Project",
       languageAria: "Pilih bahasa tampilan",
     },
     footer: {
@@ -472,7 +473,7 @@ const copyByLocale: Record<Locale, SiteCopy> = {
       blogEmptyHint: "Jalankan supabase/seed.sql pada Supabase untuk menampilkan artikel awal.",
     },
     layananPage: {
-      eyebrow: "Layanan",
+      eyebrow: "Yang Kami Bangun",
       title: "Solusi perangkat lunak yang disesuaikan dengan alur bisnis Anda.",
       description:
         "Kami tidak memaksakan satu template untuk semua klien. Setiap layanan dirancang agar mudah dirawat, aman di level database, dan cepat digunakan tim maupun pelanggan Anda.",
@@ -638,10 +639,11 @@ const copyByLocale: Record<Locale, SiteCopy> = {
       locationRemote: "Indonesia (remote-first & collaborative)",
       hours: "Mon–Fri, 09:00–17:00 WIB (UTC+7)",
       nav: [
-        { href: "/layanan", label: "Services" },
-        { href: "/portofolio", label: "Portfolio" },
+        { href: "/", label: "Home" },
+        { href: "/layanan", label: "What We Build" },
+        { href: "/portofolio", label: "Our Work" },
         { href: "/tentang", label: "About" },
-        { href: "/blog", label: "Blog" },
+        { href: "/kontak", label: "Contact" },
       ],
     },
     skipToContent: "Skip to content",
@@ -653,7 +655,7 @@ const copyByLocale: Record<Locale, SiteCopy> = {
       closeMenu: "Close menu",
       homeLabel: "Home",
       contactLabel: "Contact",
-      cta: "Start a project",
+      cta: "Start a Project",
       languageAria: "Select display language",
     },
     footer: {
@@ -870,7 +872,7 @@ const copyByLocale: Record<Locale, SiteCopy> = {
       blogEmptyHint: "Run supabase/seed.sql in Supabase to populate initial blog articles.",
     },
     layananPage: {
-      eyebrow: "Services",
+      eyebrow: "What We Build",
       title: "Software solutions engineered around your actual workflow.",
       description:
         "We never force one template onto every client. Every system is built to be maintainable, database-secure, and effortless for both your team and customers.",

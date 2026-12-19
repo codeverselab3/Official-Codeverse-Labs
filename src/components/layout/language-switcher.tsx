@@ -1,6 +1,5 @@
-"use client";
+﻿"use client";
 
-import { Globe } from "lucide-react";
 import { useLocale } from "@/components/providers/locale-provider";
 import { getSiteCopy, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/format";
@@ -46,44 +45,33 @@ export function LanguageSwitcher({
       role="group"
       aria-label={copy.header.languageAria}
       className={cn(
-        "inline-flex items-center rounded-full border border-ink-200 bg-white p-0.5 shadow-[0_1px_2px_rgb(10_26_58/0.04)]",
-        isPending && "opacity-80",
+        "inline-flex items-center gap-0.5 rounded-full p-0.5 transition-opacity",
+        isPending && "opacity-70",
         className,
       )}
     >
-      {!compact ? (
-        <span
-          aria-hidden
-          className="flex size-7 items-center justify-center rounded-full text-brand-600"
-        >
-          <Globe className="size-3.5" strokeWidth={2.1} />
-        </span>
-      ) : null}
-
-      <div className="flex items-center gap-0.5">
-        {options.map(({ value, code, label, Flag }) => {
-          const active = locale === value;
-          return (
-            <button
-              key={value}
-              type="button"
-              aria-label={label}
-              aria-pressed={active}
-              onClick={() => setLocale(value)}
-              className={cn(
-                "inline-flex cursor-pointer items-center gap-1.5 rounded-full font-mono text-[11px] font-bold tracking-wider transition-all duration-150",
-                compact ? "h-8 px-2.5" : "h-7 px-2.5",
-                active
-                  ? "bg-brand-600 text-white shadow-[0_1px_3px_rgb(17_89_235/0.35)]"
-                  : "text-ink-600 hover:bg-ink-100/80 hover:text-ink-900",
-              )}
-            >
-              <Flag className={active ? "ring-white/35" : undefined} />
-              <span>{code}</span>
-            </button>
-          );
-        })}
-      </div>
+      {options.map(({ value, code, label, Flag }) => {
+        const active = locale === value;
+        return (
+          <button
+            key={value}
+            type="button"
+            aria-label={label}
+            aria-pressed={active}
+            onClick={() => setLocale(value)}
+            className={cn(
+              "inline-flex cursor-pointer items-center gap-1.5 rounded-full font-mono text-[10px] font-bold tracking-[0.12em] transition-all duration-200",
+              compact ? "h-8 px-2.5" : "h-7 px-2.5",
+              active
+                ? "bg-ink-950 text-canvas"
+                : "text-ink-500 hover:bg-ink-100 hover:text-ink-900",
+            )}
+          >
+            <Flag className={active ? "ring-canvas/30" : undefined} />
+            <span>{code}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }

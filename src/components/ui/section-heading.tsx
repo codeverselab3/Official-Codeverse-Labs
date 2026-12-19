@@ -20,23 +20,36 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   const dark = tone === "dark";
+
   return (
-    <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
-      <p className={cn("eyebrow flex items-center gap-3", align === "center" && "justify-center", dark && "text-brand-300")}>
+    <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
+      <p
+        className={cn(
+          "eyebrow flex items-center gap-3",
+          align === "center" && "justify-center",
+          dark && "text-brand-200",
+        )}
+      >
         {index ? <span className="text-ink-400">{index}</span> : null}
-        {index ? <span aria-hidden className={cn("h-px w-6", dark ? "bg-ink-600" : "bg-ink-300")} /> : null}
+        <span aria-hidden className={cn("h-px w-7", dark ? "bg-brand-300/50" : "bg-ink-300")} />
         {eyebrow}
       </p>
       <h2
         className={cn(
-          "mt-3 text-2xl leading-[1.18] font-bold tracking-tight text-balance sm:text-[2rem]",
-          dark ? "text-white" : "text-ink-900",
+          "mt-6 font-serif text-[clamp(2rem,4vw,3.35rem)] leading-[1.06] font-light tracking-[-0.025em]",
+          dark ? "text-canvas" : "text-ink-950",
         )}
       >
         {title}
       </h2>
       {description ? (
-        <p className={cn("mt-3 text-base leading-relaxed text-pretty sm:text-[17px]", dark ? "text-ink-300" : "text-ink-600")}>
+        <p
+          className={cn(
+            "mt-5 max-w-xl text-[15px] leading-relaxed sm:text-base",
+            align === "center" && "mx-auto",
+            dark ? "text-ink-300" : "text-ink-600",
+          )}
+        >
           {description}
         </p>
       ) : null}

@@ -2,16 +2,17 @@ import type { ProjectCategory } from "@/lib/types";
 
 export const site = {
   name: "Codeverse Labs",
-  tagline: "Software house untuk website, aplikasi mobile, dan sistem custom",
+  tagline: "Independent technology company",
   description:
-    "Codeverse Labs merancang dan membangun website, aplikasi mobile Android/iOS, dan sistem bisnis custom yang cepat, aman, dan siap dikembangkan bertahun-tahun.",
+    "Codeverse Labs adalah independent technology company yang membangun produk digital, solusi teknologi custom, dan inovasi perangkat lunak untuk masalah nyata.",
   location: "Indonesia",
   hours: "Senin–Jumat, 09.00–17.00 WIB",
   nav: [
-    { href: "/layanan", label: "Layanan" },
-    { href: "/portofolio", label: "Portofolio" },
+    { href: "/", label: "Beranda" },
+    { href: "/layanan", label: "Yang Kami Bangun" },
+    { href: "/portofolio", label: "Karya Kami" },
     { href: "/tentang", label: "Tentang" },
-    { href: "/blog", label: "Blog" },
+    { href: "/kontak", label: "Kontak" },
   ],
 } as const;
 

@@ -2,41 +2,57 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
 
-  /* Navy ink — diambil dari wordmark logo */
-  --color-ink-950: #050d1f;
-  --color-ink-900: #0a1a3a;
-  --color-ink-800: #13254a;
-  --color-ink-700: #263a63;
-  --color-ink-600: #45577d;
-  --color-ink-500: #5f7094;
-  --color-ink-400: #8d9bb8;
-  --color-ink-300: #b9c3d6;
-  --color-ink-200: #dbe1ec;
-  --color-ink-100: #ecf0f6;
-  --color-ink-50: #f6f8fb;
+  /* Warm neutral ink */
+  --color-ink-950: #14110d;
+  --color-ink-900: #1d1914;
+  --color-ink-800: #2b261f;
+  --color-ink-700: #3e382e;
+  --color-ink-600: #5b5347;
+  --color-ink-500: #776e60;
+  --color-ink-400: #968c7c;
+  --color-ink-300: #b7ad9c;
+  --color-ink-200: #d6cdbd;
+  --color-ink-100: #e9e2d4;
+  --color-ink-50: #f3eee4;
 
-  /* Brand blue — diambil dari simbol logo */
-  --color-brand-50: #eef5ff;
-  --color-brand-100: #d9e8ff;
-  --color-brand-200: #b5d3ff;
-  --color-brand-300: #84b6ff;
-  --color-brand-400: #4d93ff;
-  --color-brand-500: #1f74ff;
-  --color-brand-600: #1159eb;
-  --color-brand-700: #0f47c4;
-  --color-brand-800: #133d9b;
-  --color-brand-900: #15377a;
+  /* Brand plum (from the logo) */
+  --color-brand-50: #f8f1f5;
+  --color-brand-100: #f0e0ea;
+  --color-brand-200: #dfc3d4;
+  --color-brand-300: #c79db6;
+  --color-brand-400: #a97193;
+  --color-brand-500: #8a4f74;
+  --color-brand-600: #703a5e;
+  --color-brand-700: #5a2d4c;
+  --color-brand-800: #47253d;
+  --color-brand-900: #351c2e;
+  --color-brand-950: #1f0f1b;
 
-  --color-canvas: #f7f8fb;
+  /* Accent: champagne copper */
+  --color-accent-50: #fbf4ec;
+  --color-accent-100: #f6e7d6;
+  --color-accent-200: #ecd0b0;
+  --color-accent-300: #ddb083;
+  --color-accent-400: #cc8c55;
+  --color-accent-500: #b9723a;
+  --color-accent-600: #a05c2c;
+  --color-accent-700: #814825;
+  --color-accent-800: #693b22;
+  --color-accent-900: #56311f;
+  --color-glow-cyan: #ddb083;
 
-  --color-success-50: #ecfdf5;
-  --color-success-600: #0f7a57;
-  --color-warning-50: #fffbeb;
-  --color-warning-600: #a85a07;
-  --color-danger-50: #fef2f2;
-  --color-danger-600: #c2322b;
+  --color-canvas: #f5f1e9;
+  --color-paper: #fbf8f2;
+
+  --color-success-50: #eef6ef;
+  --color-success-600: #2f6b45;
+  --color-warning-50: #fbf3e4;
+  --color-warning-600: #8a5a13;
+  --color-danger-50: #fbeeea;
+  --color-danger-600: #a33a28;
 
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -53,8 +69,18 @@
     text-rendering: optimizeLegibility;
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   ::selection {
-    @apply bg-brand-600 text-white;
+    @apply bg-brand-900 text-canvas;
   }
 
   :focus-visible {
@@ -69,49 +95,54 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
 }
 
 @utility container-page {
-  @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
 }
 
 @utility eyebrow {
-  @apply font-mono text-xs font-medium tracking-[0.14em] text-brand-600 uppercase;
+  @apply font-mono text-[11px] font-medium tracking-[0.22em] text-ink-500 uppercase;
 }
 
-/* Grid halus bergaya blueprint untuk latar hero */
+@utility hairline {
+  @apply border-t border-ink-200;
+}
+
+/* Warm blueprint grid for hero / page headers */
 @utility bg-blueprint {
   background-image:
-    linear-gradient(to right, rgb(10 26 58 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(10 26 58 / 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgb(29 25 20 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(29 25 20 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 @utility bg-blueprint-dark {
   background-image:
     linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: 64px 64px;
 }
 
-/* Tipografi artikel blog & studi kasus */
+/* Long-form typography for blog posts & case studies */
 @utility prose-cv {
-  @apply text-[17px] leading-[1.75] text-ink-700;
+  @apply text-[17px] leading-[1.8] text-ink-700;
 
   & > * + * {
     @apply mt-5;
   }
   & h2 {
-    @apply mt-12 text-2xl font-bold tracking-tight text-ink-900;
+    @apply mt-12 font-serif text-3xl font-medium tracking-tight text-ink-900;
   }
   & h3 {
-    @apply mt-9 text-xl font-semibold tracking-tight text-ink-900;
+    @apply mt-9 font-serif text-2xl font-medium tracking-tight text-ink-900;
   }
   & a {
-    @apply font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors hover:decoration-brand-600;
+    @apply font-medium text-brand-700 underline decoration-brand-300 underline-offset-4 transition-colors hover:decoration-brand-700;
   }
   & strong {
     @apply font-semibold text-ink-900;
@@ -121,19 +152,19 @@
     @apply space-y-2 pl-6;
   }
   & ul {
-    @apply list-disc marker:text-brand-500;
+    @apply list-disc marker:text-accent-500;
   }
   & ol {
     @apply list-decimal marker:font-mono marker:text-sm marker:text-ink-500;
   }
   & blockquote {
-    @apply border-l-2 border-brand-500 pl-5 text-ink-600 italic;
+    @apply border-l-2 border-brand-600 pl-5 font-serif text-lg text-ink-600 italic;
   }
   & code {
     @apply rounded bg-ink-100 px-1.5 py-0.5 font-mono text-[0.85em] text-ink-900;
   }
   & pre {
-    @apply overflow-x-auto rounded-xl bg-ink-950 p-5 text-sm leading-relaxed text-ink-100;
+    @apply overflow-x-auto rounded-lg bg-ink-950 p-5 text-sm leading-relaxed text-ink-100;
   }
   & pre code {
     @apply bg-transparent p-0 text-inherit;
@@ -151,14 +182,81 @@
     @apply border-b border-ink-100 px-3 py-2.5 align-top;
   }
   & img {
-    @apply rounded-xl;
+    @apply rounded-md;
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--color-brand-700) 0%, var(--color-brand-500) 45%, var(--color-accent-500) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft warm mesh for page headers */
+@utility bg-mesh {
+  background-image:
+    radial-gradient(55% 45% at 12% 6%, rgb(112 58 94 / 0.1), transparent 62%),
+    radial-gradient(45% 40% at 88% 10%, rgb(185 114 58 / 0.1), transparent 62%),
+    radial-gradient(55% 50% at 70% 96%, rgb(53 28 46 / 0.06), transparent 60%),
+    linear-gradient(to bottom, #faf7f1 0%, var(--color-canvas) 100%);
+}
+
+@utility glass-panel {
+  background: rgb(251 248 242 / 0.72);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+
+@utility card-lift {
+  transition:
+    transform 0.5s var(--ease-out-quart),
+    box-shadow 0.5s var(--ease-out-quart),
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 28px 60px -32px rgb(20 17 13 / 0.28);
+  }
+}
+
+@utility rule-gradient {
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    var(--color-brand-300),
+    var(--color-accent-300),
+    transparent
+  );
+}
+
+/* Scroll reveal (progressive enhancement: visible without JS) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s var(--ease-out-quart),
+    transform 0.9s var(--ease-out-quart);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -167,5 +265,129 @@
 }
 
 @utility animate-rise {
-  animation: rise-in 0.7s var(--ease-out-quart) both;
+  animation: rise-in 0.8s var(--ease-out-quart) both;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@utility animate-float {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-marquee {
+  animation: marquee-x 40s linear infinite;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+}
+
+@utility animate-pulse-soft {
+  animation: pulse-soft 7s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* Signature sculpture                                                */
+/* ------------------------------------------------------------------ */
+
+@keyframes assembly-sway {
+  0%,
+  100% {
+    transform: rotateX(var(--tilt-x, 6deg)) rotateY(calc(var(--tilt-y, 0deg) - 13deg));
+  }
+  50% {
+    transform: rotateX(calc(var(--tilt-x, 6deg) + 2deg)) rotateY(calc(var(--tilt-y, 0deg) + 13deg));
+  }
+}
+
+@keyframes node-drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+@keyframes orbit-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sheen-pass {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.sculpture-scene {
+  --tilt-x: 6deg;
+  --tilt-y: 0deg;
+}
+
+.sculpture-assembly {
+  transform-style: preserve-3d;
+  animation: assembly-sway 18s ease-in-out infinite;
+}
+
+.sculpture-node {
+  animation: node-drift 8s ease-in-out infinite;
+}
+
+.sculpture-orbit {
+  animation: orbit-turn 60s linear infinite;
+}
+
+.sculpture-sheen {
+  animation: sheen-pass 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sculpture-assembly,
+  .sculpture-node,
+  .sculpture-orbit,
+  .sculpture-sheen {
+    animation: none !important;
+  }
 }

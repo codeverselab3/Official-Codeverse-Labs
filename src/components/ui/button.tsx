@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/format";
 
@@ -7,26 +7,31 @@ type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-brand-600 text-white shadow-[0_1px_0_rgb(255_255_255/0.15)_inset,0_1px_2px_rgb(10_26_58/0.2)] hover:bg-brand-700 active:bg-brand-800",
-  secondary: "border border-ink-200 bg-white text-ink-900 hover:border-ink-300 hover:bg-ink-50 active:bg-ink-100",
-  ghost: "text-ink-700 hover:bg-ink-100 hover:text-ink-900 active:bg-ink-200",
-  inverted: "bg-white text-ink-900 hover:bg-brand-50 active:bg-brand-100",
-  danger: "border border-danger-600/30 bg-white text-danger-600 hover:bg-danger-50 active:bg-danger-50",
+    "bg-ink-950 text-canvas shadow-[0_1px_0_rgb(255_255_255/0.14)_inset,0_10px_24px_-14px_rgb(20_17_13/0.55)] hover:bg-brand-900 hover:shadow-[0_1px_0_rgb(255_255_255/0.14)_inset,0_16px_30px_-14px_rgb(53_28_46/0.6)]",
+  secondary:
+    "border border-ink-300 bg-transparent text-ink-900 hover:border-ink-900 hover:bg-ink-950 hover:text-canvas",
+  ghost: "text-ink-700 hover:bg-ink-100 hover:text-ink-950",
+  inverted: "bg-canvas text-ink-950 hover:bg-white",
+  danger: "border border-danger-600/30 bg-transparent text-danger-600 hover:bg-danger-50",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 gap-1.5 px-3.5 text-sm",
-  md: "h-11 gap-2 px-5 text-[15px]",
-  lg: "h-12 gap-2 px-6 text-base",
+  sm: "h-9 gap-1.5 px-4 text-[13px]",
+  md: "h-11 gap-2 px-5 text-sm",
+  lg: "h-12 gap-2.5 px-6 text-[15px]",
 };
 
 export function buttonClasses({
   variant = "primary",
   size = "md",
   className,
-}: { variant?: Variant; size?: Size; className?: string } = {}) {
+}: {
+  variant?: Variant;
+  size?: Size;
+  className?: string;
+} = {}) {
   return cn(
-    "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg font-semibold whitespace-nowrap transition-colors duration-150 select-none",
+    "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-semibold tracking-tight whitespace-nowrap transition-[background-color,box-shadow,transform,color,border-color] duration-300 select-none",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     variants[variant],

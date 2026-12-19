@@ -19,8 +19,8 @@ export function LogoMark({
       width={160}
       height={160}
       className={cn(
-        "rounded-[22%] object-cover",
-        inverted && "ring-1 ring-white/25",
+        "rounded-[24%] object-cover ring-1 ring-ink-900/10",
+        inverted && "ring-white/25",
         className,
       )}
     />
@@ -34,21 +34,19 @@ export function Logo({ className, inverted = false }: { className?: string; inve
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "text-[17px] font-extrabold tracking-[0.06em]",
-            inverted ? "text-white" : "text-ink-900",
+            "font-serif text-[19px] font-medium tracking-[-0.01em]",
+            inverted ? "text-canvas" : "text-ink-950",
           )}
         >
-          CODEVERSE
+          Codeverse
         </span>
         <span
           className={cn(
-            "mt-1 flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.42em]",
-            inverted ? "text-ink-300" : "text-ink-600",
+            "mt-1 font-mono text-[8px] font-medium tracking-[0.44em] uppercase",
+            inverted ? "text-ink-300" : "text-ink-500",
           )}
         >
-          <span aria-hidden className={cn("h-px w-3", inverted ? "bg-ink-500" : "bg-ink-400")} />
-          LABS
-          <span aria-hidden className={cn("-ml-1.5 h-px w-3", inverted ? "bg-ink-500" : "bg-ink-400")} />
+          Labs
         </span>
       </span>
     </span>
