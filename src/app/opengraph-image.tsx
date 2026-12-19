@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { LOGO_DATA_URI } from "@/lib/brand-logo";
 
 export const alt = "Codeverse Labs — Software House Website, Aplikasi Mobile & Sistem Custom";
 export const size = { width: 1200, height: 630 };
@@ -15,7 +16,7 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "68px 76px",
-          backgroundColor: "#050d1f",
+          backgroundColor: "#1b0a19",
           backgroundImage:
             "linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
@@ -24,22 +25,14 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-          <div
-            style={{
-              width: "56px",
-              height: "56px",
-              borderRadius: "14px",
-              background: "linear-gradient(155deg, #25A4FF 0%, #1159EB 100%)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "24px",
-              fontWeight: 800,
-              color: "#ffffff",
-            }}
-          >
-            {"</>"}
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={LOGO_DATA_URI}
+            alt=""
+            width={56}
+            height={56}
+            style={{ borderRadius: "14px", objectFit: "cover" }}
+          />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: "24px", fontWeight: 800, letterSpacing: "0.08em" }}>CODEVERSE</span>
             <span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.42em", color: "#8d9bb8" }}>
@@ -54,7 +47,7 @@ export default function OpenGraphImage() {
               fontSize: "16px",
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#84b6ff",
+              color: "#e9b8e4",
               fontWeight: 600,
             }}
           >
@@ -77,7 +70,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>Next.js · Supabase · Android · UI/UX Design</span>
-          <span style={{ color: "#4d93ff" }}>codeverse-labs</span>
+          <span style={{ color: "#d8a1cf" }}>codeverse-labs</span>
         </div>
       </div>
     ),
