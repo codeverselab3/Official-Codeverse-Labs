@@ -1,6 +1,7 @@
 ﻿import Link from "next/link";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { ProjectCover } from "@/components/projects/project-cover";
+import { FocusRail } from "@/components/sections/focus-rail";
 import { Reveal } from "@/components/sections/reveal";
 import { SignatureSculpture } from "@/components/sections/signature-sculpture";
 import { Badge } from "@/components/ui/badge";
@@ -47,7 +48,7 @@ export default async function HomePage() {
   const waUrl = env.contactWhatsapp ? `https://wa.me/${env.contactWhatsapp}` : "";
 
   return (
-    <>
+    <FocusRail>
       {/* ---------------------------------------------------------------- */}
       {/* Hero                                                             */}
       {/* ---------------------------------------------------------------- */}
@@ -354,7 +355,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-    </>
+    </FocusRail>
   );
 }
 

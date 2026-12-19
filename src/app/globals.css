@@ -222,6 +222,37 @@
   );
 }
 
+/* Section focus rail: one section reads at a time while scrolling */
+[data-focus-rail] > section {
+  transition:
+    opacity 0.9s var(--ease-out-quart),
+    transform 0.9s var(--ease-out-quart);
+}
+
+[data-focus-rail][data-focus-ready="true"] > section[data-focused="false"] {
+  opacity: 0.16;
+  transform: translateY(40px);
+}
+
+[data-focus-rail][data-focus-ready="true"] > section[data-focused="false"][data-position="after"] {
+  opacity: 0.3;
+  transform: translateY(-18px);
+}
+
+[data-focus-rail][data-focus-ready="true"] > section[data-focused="true"],
+[data-focus-rail][data-focus-ready="true"] > section:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-focus-rail] > section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* Scroll reveal (progressive enhancement: visible without JS) */
 [data-reveal] {
   opacity: 0;
