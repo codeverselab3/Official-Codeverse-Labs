@@ -2,7 +2,7 @@ import { cn } from "@/lib/format";
 
 type SectionHeadingProps = {
   index?: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: React.ReactNode;
   description?: React.ReactNode;
   align?: "left" | "center";
@@ -23,20 +23,23 @@ export function SectionHeading({
 
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
-      <p
-        className={cn(
-          "eyebrow flex items-center gap-3",
-          align === "center" && "justify-center",
-          dark && "text-brand-200",
-        )}
-      >
-        {index ? <span className="text-ink-400">{index}</span> : null}
-        <span aria-hidden className={cn("h-px w-7", dark ? "bg-brand-300/50" : "bg-ink-300")} />
-        {eyebrow}
-      </p>
+      {eyebrow ? (
+        <p
+          className={cn(
+            "eyebrow flex items-center gap-3",
+            align === "center" && "justify-center",
+            dark && "text-brand-200",
+          )}
+        >
+          {index ? <span className="text-ink-500">{index}</span> : null}
+          <span aria-hidden className={cn("h-px w-7", dark ? "bg-brand-300/50" : "bg-ink-300")} />
+          {eyebrow}
+        </p>
+      ) : null}
       <h2
         className={cn(
-          "mt-6 font-serif text-[clamp(2rem,4vw,3.35rem)] leading-[1.06] font-light tracking-[-0.025em]",
+          "font-serif text-[clamp(2rem,4vw,3.35rem)] leading-[1.06] font-light tracking-[-0.025em]",
+          eyebrow && "mt-6",
           dark ? "text-canvas" : "text-ink-950",
         )}
       >

@@ -60,8 +60,8 @@ export function LanguageSwitcher({
             aria-pressed={active}
             onClick={() => setLocale(value)}
             className={cn(
-              "inline-flex cursor-pointer items-center gap-1.5 rounded-full font-mono text-[10px] font-bold tracking-[0.12em] transition-all duration-200",
-              compact ? "h-8 px-2.5" : "h-7 px-2.5",
+              "inline-flex cursor-pointer items-center gap-1.5 rounded-full font-mono text-[11px] font-bold tracking-[0.1em] transition-all duration-200",
+              compact ? "h-10 px-2.5" : "h-8 px-2.5",
               active
                 ? "bg-ink-950 text-canvas"
                 : "text-ink-500 hover:bg-ink-100 hover:text-ink-900",

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
@@ -17,6 +17,8 @@ export function SiteHeader() {
   const copy = getSiteCopy(locale);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -28,11 +30,40 @@ export function SiteHeader() {
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
+
+    const panel = panelRef.current;
+    const menuButton = menuButtonRef.current;
+    const focusables = () =>
+      Array.from(
+        panel?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? [],
+      );
+
+    focusables()[0]?.focus();
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = focusables();
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("keydown", onKey);
+      menuButton?.focus();
     };
   }, [open]);
 
@@ -68,7 +99,7 @@ export function SiteHeader() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "group relative py-2 text-[13px] font-medium tracking-tight transition-colors duration-300",
-                  active ? "text-ink-950" : "text-ink-500 hover:text-ink-950",
+                  active ? "text-ink-950" : "text-ink-600 hover:text-ink-950",
                 )}
               >
                 {item.label}
@@ -95,6 +126,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-1.5 lg:hidden">
           <LanguageSwitcher compact />
           <button
+            ref={menuButtonRef}
             type="button"
             className="-mr-2 inline-flex size-11 items-center justify-center rounded-full text-ink-900 hover:bg-ink-100"
             aria-expanded={open}
@@ -109,7 +141,11 @@ export function SiteHeader() {
 
       <div
         id="mobile-nav"
+        ref={panelRef}
         hidden={!open}
+        role="dialog"
+        aria-modal="true"
+        aria-label={copy.header.mobileNavAria}
         className="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto border-t border-ink-200 bg-canvas lg:hidden"
       >
         <nav aria-label={copy.header.mobileNavAria} className="container-page flex min-h-full flex-col justify-between py-8">

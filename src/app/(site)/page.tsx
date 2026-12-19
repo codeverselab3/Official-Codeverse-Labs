@@ -19,9 +19,9 @@ function RichText({ text, accent = "text-brand-800" }: { text: string; accent?: 
     <>
       {text.split(/(\*[^*]+\*)/g).map((part, index) =>
         part.startsWith("*") && part.endsWith("*") ? (
-          <em key={index} className={cn("italic", accent)}>
+          <span key={index} className={accent}>
             {part.slice(1, -1)}
-          </em>
+          </span>
         ) : (
           <span key={index}>{part}</span>
         ),
@@ -63,7 +63,7 @@ export default async function HomePage() {
               {home.hero.label}
             </p>
 
-            <h1 className="mt-8 font-serif text-[clamp(2.9rem,7.2vw,6.2rem)] leading-[0.98] font-light tracking-[-0.04em] text-ink-950">
+            <h1 className="mt-8 font-serif text-[clamp(2.5rem,5.8vw,5rem)] leading-[1] font-light tracking-[-0.035em] text-ink-950">
               <RichText text={home.hero.title} />
             </h1>
 
@@ -89,14 +89,14 @@ export default async function HomePage() {
         </div>
 
         <div className="relative border-t border-ink-200/80">
-          <div className="container-page flex flex-wrap items-center gap-x-6 gap-y-2 py-4 font-mono text-[10px] tracking-[0.16em] text-ink-500 uppercase">
+          <div className="container-page flex flex-wrap items-center gap-x-6 gap-y-2 py-4 font-mono text-[11px] tracking-[0.14em] text-ink-600 uppercase">
             {capabilities.map((item, index) => (
               <span key={item} className="flex items-center gap-6">
                 {index > 0 ? <span aria-hidden className="hidden size-1 rounded-full bg-ink-300 sm:block" /> : null}
                 {item}
               </span>
             ))}
-            <span className="ml-auto hidden text-ink-400 sm:block">Indonesia</span>
+            <span className="ml-auto hidden text-ink-600 sm:block">Indonesia</span>
           </div>
         </div>
       </section>
@@ -106,13 +106,7 @@ export default async function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <section className="border-b border-ink-200 py-20 sm:py-28">
         <div className="container-page grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-3">
-            <p className="eyebrow flex items-center gap-3">
-              <span aria-hidden className="h-px w-7 bg-ink-300" />
-              {home.perspective.eyebrow}
-            </p>
-          </div>
-          <div className="lg:col-span-9">
+          <div className="lg:col-span-9 lg:col-start-4">
             <Reveal>
               <h2 className="max-w-4xl font-serif text-[clamp(2.2rem,5vw,4.4rem)] leading-[1.02] font-light tracking-[-0.03em] text-ink-950">
                 <RichText text={home.perspective.title} />
@@ -121,7 +115,7 @@ export default async function HomePage() {
             <Reveal delay={120}>
               <div className="mt-12 grid max-w-3xl gap-8 sm:grid-cols-2">
                 <p className="text-base leading-relaxed text-ink-600">{home.perspective.description}</p>
-                <p className="border-l border-ink-300 pl-5 text-sm leading-relaxed text-ink-500">
+                <p className="text-sm leading-relaxed text-ink-600">
                   {home.perspective.note}
                 </p>
               </div>
@@ -136,18 +130,14 @@ export default async function HomePage() {
       <section className="border-b border-ink-200 py-20 sm:py-28">
         <div className="container-page">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <SectionHeading
-              eyebrow={home.build.eyebrow}
-              title={home.build.title}
-              description={home.build.description}
-            />
+            <SectionHeading title={home.build.title} description={home.build.description} />
           </div>
 
           <div className="mt-14 border-t border-ink-200">
             {home.build.items.map((item, index) => (
               <Reveal key={item.number} delay={index * 90}>
                 <article className="group grid gap-6 border-b border-ink-200 py-10 transition-colors duration-500 hover:bg-paper/70 md:grid-cols-12 md:items-center md:gap-8 md:px-2">
-                  <div className="font-mono text-[11px] tracking-[0.18em] text-ink-400 md:col-span-1">
+                  <div className="font-mono text-[11px] tracking-[0.18em] text-ink-600 md:col-span-1">
                     {item.number}
                   </div>
 
@@ -185,11 +175,7 @@ export default async function HomePage() {
       <section className="border-b border-ink-200 bg-paper py-20 sm:py-28">
         <div className="container-page">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <SectionHeading
-              eyebrow={home.work.eyebrow}
-              title={home.work.title}
-              description={home.work.description}
-            />
+            <SectionHeading title={home.work.title} description={home.work.description} />
             <Link
               href="/portofolio"
               className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-ink-900"
@@ -212,7 +198,7 @@ export default async function HomePage() {
                       href={`/portofolio/${project.slug}`}
                       className="group grid items-center gap-6 border-b border-ink-200 py-8 transition-colors duration-500 hover:bg-canvas md:grid-cols-12 md:gap-8"
                     >
-                      <span className="font-mono text-[11px] tracking-[0.18em] text-ink-400 md:col-span-1">
+                      <span className="font-mono text-[11px] tracking-[0.18em] text-ink-600 md:col-span-1">
                         0{index + 1}
                       </span>
 
@@ -234,7 +220,7 @@ export default async function HomePage() {
                             {copy.categories[project.category]}
                           </Badge>
                           {project.year ? (
-                            <span className="font-mono text-[11px] text-ink-400">{project.year}</span>
+                            <span className="font-mono text-[11px] text-ink-600">{project.year}</span>
                           ) : null}
                         </div>
                         <h3 className="mt-3 font-serif text-3xl leading-tight font-light tracking-[-0.02em] text-ink-950 transition-colors duration-300 group-hover:text-brand-800 sm:text-[2.1rem]">
@@ -246,7 +232,7 @@ export default async function HomePage() {
                       </div>
 
                       <div className="flex items-center justify-between gap-4 md:col-span-2 md:justify-end">
-                        <span className="font-mono text-[10px] tracking-[0.16em] text-ink-400 uppercase md:hidden">
+                        <span className="font-mono text-[11px] tracking-[0.14em] text-ink-600 uppercase md:hidden">
                           {home.work.detailLink}
                         </span>
                         <span className="inline-flex size-11 items-center justify-center rounded-full border border-ink-300 text-ink-900 transition-all duration-300 group-hover:border-ink-950 group-hover:bg-ink-950 group-hover:text-canvas">
@@ -267,11 +253,7 @@ export default async function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <section className="border-b border-ink-200 py-20 sm:py-28">
         <div className="container-page">
-          <SectionHeading
-            eyebrow={home.process.eyebrow}
-            title={home.process.title}
-            description={home.process.description}
-          />
+          <SectionHeading title={home.process.title} description={home.process.description} />
 
           <div className="mt-14 grid border-t border-ink-200 sm:grid-cols-2 lg:grid-cols-4">
             {home.process.steps.map((step, index) => (
@@ -282,7 +264,7 @@ export default async function HomePage() {
               >
                 <div className="group h-full px-1 py-8 sm:px-5">
                   <div className="flex items-baseline justify-between">
-                    <span className="font-mono text-[11px] tracking-[0.18em] text-ink-400">0{index + 1}</span>
+                    <span className="font-mono text-[11px] tracking-[0.18em] text-ink-600">0{index + 1}</span>
                     <span aria-hidden className="h-px w-8 bg-ink-200 transition-all duration-500 group-hover:w-12 group-hover:bg-brand-600" />
                   </div>
                   <h3 className="mt-8 font-serif text-2xl font-light tracking-[-0.01em] text-ink-950">
@@ -304,14 +286,14 @@ export default async function HomePage() {
       <section className="border-b border-ink-200 py-20 sm:py-28">
         <div className="container-page grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading eyebrow={home.principles.eyebrow} title={home.principles.title} />
+            <SectionHeading title={home.principles.title} />
           </div>
 
           <div className="lg:col-span-8">
             {home.principles.items.map((item, index) => (
               <Reveal key={item.title} delay={index * 60}>
                 <div className="grid gap-3 border-t border-ink-200 py-7 md:grid-cols-12 md:gap-6">
-                  <span className="font-mono text-[11px] tracking-[0.18em] text-ink-400 md:col-span-1">
+                  <span className="font-mono text-[11px] tracking-[0.18em] text-ink-600 md:col-span-1">
                     0{index + 1}
                   </span>
                   <h3 className="font-serif text-xl leading-snug font-light text-ink-950 md:col-span-4">
@@ -334,11 +316,7 @@ export default async function HomePage() {
         <div aria-hidden className="absolute -bottom-52 left-0 size-[420px] rounded-full bg-accent-700/15 blur-3xl" />
 
         <div className="container-page relative">
-          <p className="eyebrow flex items-center gap-3 text-brand-200">
-            <span aria-hidden className="h-px w-7 bg-brand-300/50" />
-            {home.contact.eyebrow}
-          </p>
-          <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <h2 className="font-serif text-[clamp(2.6rem,6vw,5rem)] leading-[0.98] font-light tracking-[-0.035em] lg:col-span-8">
               <RichText text={home.contact.title} accent="text-accent-300" />
             </h2>
@@ -383,7 +361,7 @@ export default async function HomePage() {
 function EmptyWork({ title, hint }: { title: string; hint: string }) {
   return (
     <div className="flex flex-col items-start gap-3 border-y border-ink-200 py-16">
-      <span className="font-mono text-[11px] tracking-[0.18em] text-ink-400">[ 00 ]</span>
+      <span className="font-mono text-[11px] tracking-[0.18em] text-ink-600">[ 00 ]</span>
       <p className="font-serif text-3xl font-light tracking-[-0.02em] text-ink-900">{title}</p>
       <p className="max-w-md text-sm leading-relaxed text-ink-500">{hint}</p>
     </div>

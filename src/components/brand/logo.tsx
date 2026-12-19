@@ -31,23 +31,13 @@ export function Logo({ className, inverted = false }: { className?: string; inve
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark className="size-9 shrink-0" inverted={inverted} />
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-serif text-[19px] font-medium tracking-[-0.01em]",
-            inverted ? "text-canvas" : "text-ink-950",
-          )}
-        >
-          Codeverse
-        </span>
-        <span
-          className={cn(
-            "mt-1 font-mono text-[8px] font-medium tracking-[0.44em] uppercase",
-            inverted ? "text-ink-300" : "text-ink-500",
-          )}
-        >
-          Labs
-        </span>
+      <span
+        className={cn(
+          "font-serif text-[19px] leading-none font-medium tracking-[-0.01em]",
+          inverted ? "text-canvas" : "text-ink-950",
+        )}
+      >
+        Codeverse <span className={inverted ? "text-ink-300" : "text-ink-600"}>Labs</span>
       </span>
     </span>
   );

@@ -15,7 +15,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </noscript>
       <a
         href="#konten"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-ink-900 focus:px-4 focus:py-2.5 focus:text-white"
+        className="fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-ink-950 px-4 py-2.5 text-sm font-semibold text-canvas transition-transform duration-200 focus:translate-y-0"
       >
         {copy.skipToContent}
       </a>

@@ -79,14 +79,8 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
           <p>
             © {year} {copy.site.name}. {copy.footer.rights}
           </p>
-          <p className="font-mono text-[10px] tracking-[0.18em] uppercase">
+          <p className="font-mono text-[11px] tracking-[0.16em] uppercase">
             {locale === "en" ? "Independent Technology Company" : "Perusahaan Teknologi Independen"}
-          </p>
-        </div>
-
-        <div aria-hidden className="mt-10 overflow-hidden">
-          <p className="font-serif text-[clamp(3rem,11.5vw,9.5rem)] leading-[0.78] font-light tracking-[-0.045em] text-ink-200 select-none">
-            Codeverse Labs
           </p>
         </div>
       </div>
