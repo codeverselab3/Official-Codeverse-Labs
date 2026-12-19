@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { ProjectCover } from "@/components/projects/project-cover";
 import { CapabilityMarquee } from "@/components/sections/capability-marquee";
@@ -47,7 +47,7 @@ export default async function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* Hero                                                             */}
       {/* ---------------------------------------------------------------- */}
-      <section className="relative overflow-hidden border-b border-ink-200">
+      <section className="relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
         <div aria-hidden className="pointer-events-none absolute -top-24 right-0 size-[520px] rounded-full bg-brand-200/25 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute bottom-0 left-1/4 size-[420px] rounded-full bg-accent-200/25 blur-3xl" />
@@ -90,7 +90,7 @@ export default async function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* Perspective                                                      */}
       {/* ---------------------------------------------------------------- */}
-      <section className="border-b border-ink-200 py-20 sm:py-28">
+      <section className="py-20 sm:py-28">
         <div className="container-page grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-9 lg:col-start-4">
             <Reveal>
@@ -113,7 +113,7 @@ export default async function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* What We Build                                                    */}
       {/* ---------------------------------------------------------------- */}
-      <section className="border-b border-ink-200 py-20 sm:py-28">
+      <section className="py-20 sm:py-28">
         <div className="container-page">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading title={home.build.title} description={home.build.description} />
@@ -122,7 +122,7 @@ export default async function HomePage() {
           <div className="mt-14 border-t border-ink-200">
             {home.build.items.map((item, index) => (
               <Reveal key={item.number} delay={index * 90}>
-                <article className="group grid gap-6 border-b border-ink-200 py-10 transition-colors duration-500 hover:bg-paper/70 md:grid-cols-12 md:items-center md:gap-8 md:px-2">
+                <article className="group grid gap-6  py-10 transition-colors duration-500 hover:bg-paper/70 md:grid-cols-12 md:items-center md:gap-8 md:px-2">
                   <div className="font-mono text-[11px] tracking-[0.18em] text-ink-600 md:col-span-1">
                     {item.number}
                   </div>
@@ -158,7 +158,7 @@ export default async function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* Selected Work                                                    */}
       {/* ---------------------------------------------------------------- */}
-      <section className="border-b border-ink-200 bg-paper py-20 sm:py-28">
+      <section className="bg-paper py-20 sm:py-28">
         <div className="container-page">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading title={home.work.title} description={home.work.description} />
@@ -182,7 +182,7 @@ export default async function HomePage() {
                   <Reveal key={project.id} delay={index * 70}>
                     <Link
                       href={`/portofolio/${project.slug}`}
-                      className="group grid items-center gap-6 border-b border-ink-200 py-8 transition-colors duration-500 hover:bg-canvas md:grid-cols-12 md:gap-8"
+                      className="group grid items-center gap-6  py-8 transition-colors duration-500 hover:bg-canvas md:grid-cols-12 md:gap-8"
                     >
                       <span className="font-mono text-[11px] tracking-[0.18em] text-ink-600 md:col-span-1">
                         0{index + 1}
@@ -237,7 +237,7 @@ export default async function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* How We Work                                                      */}
       {/* ---------------------------------------------------------------- */}
-      <section className="border-b border-ink-200 py-20 sm:py-28">
+      <section className="py-20 sm:py-28">
         <div className="container-page">
           <SectionHeading title={home.process.title} description={home.process.description} />
 
@@ -246,7 +246,7 @@ export default async function HomePage() {
               <Reveal
                 key={step.title}
                 delay={index * 80}
-                className="border-b border-ink-200 last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0"
+                className=" last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0"
               >
                 <div className="group h-full px-1 py-8 sm:px-5">
                   <div className="flex items-baseline justify-between">
@@ -269,7 +269,7 @@ export default async function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* Principles                                                       */}
       {/* ---------------------------------------------------------------- */}
-      <section className="border-b border-ink-200 py-20 sm:py-28">
+      <section className="py-20 sm:py-28">
         <div className="container-page grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeading title={home.principles.title} />

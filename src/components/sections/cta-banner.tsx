@@ -20,7 +20,7 @@ export function CtaBanner({
   const mailUrl = buildEmailOrderUrl(env.contactEmail, undefined, locale);
 
   return (
-    <section className="relative overflow-hidden border-t border-ink-200 bg-ink-950 py-16 text-white sm:py-24">
+    <section className="relative overflow-hidden bg-ink-950 py-16 text-white sm:py-24">
       <div aria-hidden className="absolute inset-0 bg-blueprint-dark opacity-70" />
       <div
         aria-hidden

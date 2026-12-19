@@ -20,7 +20,7 @@ export function PageHero({
   className?: string;
 }) {
   return (
-    <section className={cn("relative overflow-hidden border-b border-ink-200 bg-mesh", className)}>
+    <section className={cn("relative overflow-hidden bg-mesh", className)}>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-blueprint opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_92%)]"

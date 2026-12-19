@@ -32,7 +32,7 @@ function Row({ duplicate = false }: { duplicate?: boolean }) {
 
 export function CapabilityMarquee({ className }: { className?: string }) {
   return (
-    <div className={cn("relative overflow-hidden border-t border-ink-200/80 bg-paper/60", className)}>
+    <div className={cn("relative overflow-hidden bg-paper/60", className)}>
       <div className="flex overflow-hidden py-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
         <div className="flex w-max animate-marquee items-center hover:[animation-play-state:paused] motion-reduce:w-full">
           <Row />

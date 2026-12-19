@@ -10,7 +10,7 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
   const copy = getSiteCopy(locale);
 
   return (
-    <footer className="border-t border-ink-200 bg-canvas">
+    <footer className="bg-canvas">
       <div className="container-page py-14 sm:py-16">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
