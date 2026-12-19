@@ -1,5 +1,4 @@
 import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
 import { LocaleProvider } from "@/components/providers/locale-provider";
 import { getSiteCopy } from "@/lib/i18n";
 import { getServerLocale } from "@/lib/i18n-server";
@@ -19,7 +18,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       >
         {copy.skipToContent}
       </a>
-      <SiteHeader />
       <main id="konten">{children}</main>
       <SiteFooter locale={locale} />
     </LocaleProvider>

@@ -1,12 +1,13 @@
 import { ArrowLeft } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { LocaleProvider } from "@/components/providers/locale-provider";
 import { ButtonLink } from "@/components/ui/button";
+import { getServerLocale } from "@/lib/i18n-server";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const locale = await getServerLocale();
   return (
     <>
-      <SiteHeader />
       <main className="relative overflow-hidden bg-mesh">
         <div
           aria-hidden
@@ -38,7 +39,9 @@ export default function NotFound() {
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <LocaleProvider initialLocale={locale}>
+        <SiteFooter locale={locale} />
+      </LocaleProvider>
     </>
   );
 }

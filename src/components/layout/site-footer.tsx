@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { env } from "@/lib/env";
 import { DEFAULT_LOCALE, getSiteCopy, type Locale } from "@/lib/i18n";
 
@@ -16,8 +17,8 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
             <Logo />
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-ink-600">
               {locale === "en"
-                ? "Independent technology company building digital products, custom solutions, and research-driven technology."
-                : "Perusahaan teknologi independen yang membangun produk digital, solusi custom, dan teknologi berbasis riset."}
+                ? "Independent technology company building digital products, platforms, and research-driven technology."
+                : "Perusahaan teknologi independen yang membangun produk digital, platform, dan teknologi berbasis riset."}
             </p>
           </div>
 
@@ -75,13 +76,16 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-ink-200 pt-6 text-xs text-ink-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-ink-200 pt-6 text-xs text-ink-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {copy.site.name}. {copy.footer.rights}
           </p>
-          <p className="font-mono text-[11px] tracking-[0.16em] uppercase">
-            {locale === "en" ? "Independent Technology Company" : "Perusahaan Teknologi Independen"}
-          </p>
+          <div className="flex items-center gap-4">
+            <LanguageSwitcher compact />
+            <p className="font-mono text-[11px] tracking-[0.16em] uppercase">
+              {locale === "en" ? "Independent Technology Company" : "Perusahaan Teknologi Independen"}
+            </p>
+          </div>
         </div>
       </div>
     </footer>
