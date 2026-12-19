@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { cn } from "@/lib/format";
 
-type Tone = "pearl" | "plum" | "copper";
+type Tone = "pearl" | "plum" | "lilac";
 
 type Node = {
   id: string;
@@ -26,12 +26,12 @@ const nodes: Node[] = [
   { id: "core", x: 50, y: 47, z: 90, size: 12, tone: "plum", delay: "0s", duration: "8s" },
   { id: "a", x: 29, y: 63, z: 130, size: 6, tone: "pearl", delay: "-1.6s", duration: "9s" },
   { id: "b", x: 72, y: 58, z: -20, size: 8, tone: "pearl", delay: "-3.1s", duration: "7.4s" },
-  { id: "c", x: 61, y: 27, z: 40, size: 4.5, tone: "copper", delay: "-2.2s", duration: "8.6s" },
+  { id: "c", x: 61, y: 27, z: 40, size: 4.5, tone: "lilac", delay: "-2.2s", duration: "8.6s" },
   { id: "d", x: 37, y: 31, z: -70, size: 3.6, tone: "pearl", delay: "-4.4s", duration: "10s" },
   { id: "e", x: 82, y: 79, z: 70, size: 3.2, tone: "plum", delay: "-0.8s", duration: "9.4s" },
-  { id: "f", x: 19, y: 80, z: 20, size: 4.2, tone: "copper", delay: "-5.2s", duration: "8.2s" },
+  { id: "f", x: 19, y: 80, z: 20, size: 4.2, tone: "lilac", delay: "-5.2s", duration: "8.2s" },
   { id: "g", x: 68, y: 84, z: -50, size: 2.6, tone: "pearl", delay: "-2.8s", duration: "7.8s" },
-  { id: "h", x: 86, y: 38, z: 110, size: 2.2, tone: "copper", delay: "-6s", duration: "9.8s" },
+  { id: "h", x: 86, y: 38, z: 110, size: 2.2, tone: "lilac", delay: "-6s", duration: "9.8s" },
   { id: "i", x: 14, y: 44, z: -40, size: 2.4, tone: "plum", delay: "-3.7s", duration: "8.8s" },
 ];
 
@@ -50,22 +50,25 @@ const edges: [string, string][] = [
 
 const nodeSurface: Record<Tone, string> = {
   pearl:
-    "radial-gradient(circle at 32% 26%, #fffdf8 0%, #f6e9d9 18%, #e0c3a4 42%, #b58a76 66%, #5a2d4c 88%, #1f0f1b 100%)",
+    "radial-gradient(circle at 32% 26%, #ffffff 0%, #f7f1f7 18%, #e6d6e5 42%, #b9a0bb 66%, #5f4a5e 88%, #211521 100%)",
   plum:
     "radial-gradient(circle at 32% 26%, #f7e9f1 0%, #d9b3cb 20%, #a97193 46%, #5a2d4c 72%, #2a1424 92%, #12080f 100%)",
-  copper:
-    "radial-gradient(circle at 32% 26%, #fff6e9 0%, #f3d7b2 18%, #dba875 42%, #a05c2c 68%, #56311f 90%, #2a170f 100%)",
+  lilac:
+    "radial-gradient(circle at 32% 26%, #ffffff 0%, #f0e3f4 18%, #d8b4e2 42%, #a15fb4 68%, #4f275d 90%, #24122b 100%)",
 };
+
+/** Bulatkan agar string style server dan client identik (menghindari hydration mismatch). */
+const round = (value: number, precision = 3) => Number(value.toFixed(precision));
 
 function midpoint(a: Node, b: Node) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   return {
-    left: (a.x + b.x) / 2,
-    top: (a.y + b.y) / 2,
-    length: Math.hypot(dx, dy),
-    angle: (Math.atan2(dy, dx) * 180) / Math.PI,
-    z: (a.z + b.z) / 2,
+    left: round((a.x + b.x) / 2),
+    top: round((a.y + b.y) / 2),
+    length: round(Math.hypot(dx, dy)),
+    angle: round((Math.atan2(dy, dx) * 180) / Math.PI),
+    z: round((a.z + b.z) / 2, 1),
   };
 }
 
@@ -105,7 +108,7 @@ export function SignatureSculpture({ className }: { className?: string }) {
       )}
     >
       {/* Ambient light */}
-      <div className="absolute inset-[4%] rounded-full bg-[radial-gradient(circle_at_36%_30%,rgb(112_58_94/0.22),transparent_58%),radial-gradient(circle_at_70%_64%,rgb(185_114_58/0.2),transparent_56%),radial-gradient(circle_at_50%_88%,rgb(221_176_131/0.18),transparent_54%)] blur-2xl" />
+      <div className="absolute inset-[4%] rounded-full bg-[radial-gradient(circle_at_36%_30%,rgb(112_58_94/0.24),transparent_58%),radial-gradient(circle_at_70%_64%,rgb(161_95_180/0.2),transparent_56%),radial-gradient(circle_at_50%_88%,rgb(216_180_226/0.2),transparent_54%)] blur-2xl" />
 
       {/* Ground shadow */}
       <div className="absolute inset-x-[18%] bottom-[7%] h-[12%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgb(31_15_27/0.28),transparent_70%)] blur-xl" />
@@ -142,8 +145,8 @@ export function SignatureSculpture({ className }: { className?: string }) {
                 top: `${mid.top}%`,
                 width: `${mid.length}%`,
                 transform: `translate(-50%, -50%) translateZ(${mid.z}px) rotate(${mid.angle}deg)`,
-                background:
-                  "linear-gradient(90deg, rgb(185 114 58 / 0), #e8c9a6 18%, #fff7ec 50%, #b9723a 82%, rgb(185 114 58 / 0))",
+                backgroundImage:
+                  "linear-gradient(90deg, rgb(112 58 94 / 0), #d9b8d0 18%, #ffffff 50%, #a97193 82%, rgb(112 58 94 / 0))",
                 boxShadow: "0 1px 3px rgb(31 15 27 / 0.22)",
               }}
             />
@@ -163,7 +166,7 @@ export function SignatureSculpture({ className }: { className?: string }) {
               transform: `translate(-50%, -50%) translateZ(${node.z}px)`,
               animationDelay: node.delay,
               animationDuration: node.duration,
-              background: nodeSurface[node.tone],
+              backgroundImage: nodeSurface[node.tone],
               boxShadow:
                 "inset -0.35em -0.45em 0.8em rgb(31 15 27 / 0.45), inset 0.25em 0.25em 0.55em rgb(255 255 255 / 0.55), 0 22px 34px -14px rgb(31 15 27 / 0.45)",
             }}
@@ -172,7 +175,7 @@ export function SignatureSculpture({ className }: { className?: string }) {
 
         {/* Glass shards */}
         <span
-          className="sculpture-sheen absolute top-[16%] left-[56%] h-[26%] w-[16%] border border-white/60 bg-[linear-gradient(140deg,rgb(255_255_255/0.5),rgb(221_176_131/0.12),rgb(112_58_94/0.18))] backdrop-blur-[2px]"
+          className="sculpture-sheen absolute top-[16%] left-[56%] h-[26%] w-[16%] border border-white/60 bg-[linear-gradient(140deg,rgb(255_255_255/0.5),rgb(216_180_226/0.16),rgb(112_58_94/0.18))] backdrop-blur-[2px]"
           style={{ transform: "translateZ(30px) rotate(-24deg) skewY(-8deg)" }}
         />
         <span
