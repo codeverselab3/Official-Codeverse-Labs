@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { ArrowUpRight, Shield, Terminal, Users } from "lucide-react";
+import { PageHero } from "@/components/layout/page-hero";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -8,9 +9,9 @@ import { getSiteCopy } from "@/lib/i18n";
 import { getServerLocale } from "@/lib/i18n-server";
 
 export const metadata: Metadata = {
-  title: "Tentang Kami",
+  title: "About",
   description:
-    "Mengenal cara kerja, prinsip engineering, dan standar kualitas Codeverse Labs dalam membangun website, aplikasi mobile, dan sistem custom.",
+    "Learn how Codeverse Labs works, our engineering principles, and the quality standards behind our products and technology.",
 };
 
 const stackGroups = [
@@ -36,34 +37,30 @@ export default async function TentangPage() {
 
   return (
     <>
-      <section className="border-b border-ink-200 bg-blueprint py-12 sm:py-16">
-        <div className="container-page grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="min-w-0 lg:col-span-8">
-            <p className="eyebrow">{copy.tentangPage.eyebrow}</p>
-            <h1 className="mt-3 text-3xl leading-[1.12] font-extrabold tracking-tight text-ink-900 text-balance sm:text-4xl lg:text-[2.75rem]">
-              {copy.tentangPage.title}
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg">
-              {copy.tentangPage.description}
-            </p>
-          </div>
-          <div className="lg:col-span-4 lg:flex lg:justify-end">
+      <PageHero
+        eyebrow={copy.tentangPage.eyebrow}
+        title={copy.tentangPage.title}
+        description={copy.tentangPage.description}
+        aside={
+          <div className="flex lg:justify-end">
             <ButtonLink href="/kontak" size="lg">
               {copy.tentangPage.scheduleCall}
               <ArrowUpRight className="size-4" aria-hidden />
             </ButtonLink>
           </div>
-        </div>
-      </section>
+        }
+      />
 
       <section className="py-14 sm:py-16">
         <div className="container-page grid gap-6 md:grid-cols-3">
           {copy.tentangPage.pillars.map((pillar, idx) => {
             const Icon = pillarIcons[idx] ?? Terminal;
             return (
-              <div key={pillar.title} className="rounded-2xl border border-ink-200 bg-white p-7">
-                <Icon className="size-6 text-brand-600" aria-hidden />
-                <h2 className="mt-4 text-lg font-bold text-ink-900">{pillar.title}</h2>
+              <div key={pillar.title} className="card-lift rounded-2xl border border-ink-200 bg-white p-7 hover:border-brand-200">
+                <span className="inline-flex size-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-[0_10px_24px_-10px_rgb(132_61_121/0.75)]">
+                  <Icon className="size-5" aria-hidden />
+                </span>
+                <h2 className="mt-5 text-lg font-bold text-ink-900">{pillar.title}</h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-600">{pillar.description}</p>
               </div>
             );

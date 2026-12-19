@@ -14,7 +14,7 @@ import { getAdjacentProjects, getProjectBySlug } from "@/lib/queries";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
-  if (!project) return { title: "Studi Kasus Tidak Ditemukan" };
+  if (!project) return { title: "Case study not found" };
 
   return {
     title: project.title,

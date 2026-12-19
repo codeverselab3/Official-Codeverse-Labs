@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHero } from "@/components/layout/page-hero";
 import { ProjectCard } from "@/components/projects/project-card";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { SupabaseNotice } from "@/components/sections/supabase-notice";
@@ -11,9 +12,9 @@ import { getProjects } from "@/lib/queries";
 import type { ProjectCategory } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Portofolio",
+  title: "Our Work",
   description:
-    "Kumpulan studi kasus web app, aplikasi mobile Android & PWA, sistem bisnis custom, dan AI yang dikembangkan oleh Codeverse Labs.",
+    "Case studies of web apps, Android & PWA mobile apps, custom business systems, and AI projects built by Codeverse Labs.",
 };
 
 function parseCategory(value?: string): ProjectCategory | undefined {
@@ -41,38 +42,32 @@ export default async function PortofolioPage({
 
   return (
     <>
-      <section className="border-b border-ink-200 bg-blueprint py-12 sm:py-16">
-        <div className="container-page">
-          <div className="max-w-3xl">
-            <p className="eyebrow">{copy.portofolioPage.eyebrow}</p>
-            <h1 className="mt-3 text-3xl leading-[1.12] font-extrabold tracking-tight text-ink-900 text-balance sm:text-4xl lg:text-[2.75rem]">
-              {copy.portofolioPage.title}
-            </h1>
-            <p className="mt-4 text-base leading-relaxed text-ink-600 sm:text-lg">{copy.portofolioPage.description}</p>
-          </div>
-
-          <nav aria-label={copy.portofolioPage.filterAria} className="mt-8 flex flex-wrap gap-2">
-            {categories.map((cat) => {
-              const isSelected = activeCategory === cat.key;
-              return (
-                <Link
-                  key={cat.label}
-                  href={cat.key ? `/portofolio?kategori=${cat.key}` : "/portofolio"}
-                  aria-current={isSelected ? "page" : undefined}
-                  className={cn(
-                    "inline-flex h-10 items-center rounded-lg border px-4 text-sm font-semibold transition-colors",
-                    isSelected
-                      ? "border-brand-600 bg-brand-600 text-white"
-                      : "border-ink-200 bg-white text-ink-700 hover:border-ink-300 hover:text-ink-900",
-                  )}
-                >
-                  {cat.label}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={copy.portofolioPage.eyebrow}
+        title={copy.portofolioPage.title}
+        description={copy.portofolioPage.description}
+      >
+        <nav aria-label={copy.portofolioPage.filterAria} className="mt-8 flex flex-wrap gap-2">
+          {categories.map((cat) => {
+            const isSelected = activeCategory === cat.key;
+            return (
+              <Link
+                key={cat.label}
+                href={cat.key ? `/portofolio?kategori=${cat.key}` : "/portofolio"}
+                aria-current={isSelected ? "page" : undefined}
+                className={cn(
+                  "inline-flex h-10 items-center rounded-full border px-4 text-sm font-semibold transition-all",
+                  isSelected
+                    ? "border-brand-600 bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_10px_20px_-12px_rgb(107_47_98/0.8)]"
+                    : "border-ink-200 bg-white/80 text-ink-700 backdrop-blur hover:border-brand-300 hover:text-brand-700",
+                )}
+              >
+                {cat.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </PageHero>
 
       <section className="py-14 sm:py-16">
         <div className="container-page">

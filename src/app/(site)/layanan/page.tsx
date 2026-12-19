@@ -13,9 +13,9 @@ import { getServerLocale } from "@/lib/i18n-server";
 import { buildWhatsappOrderUrl } from "@/lib/order";
 
 export const metadata: Metadata = {
-  title: "Yang Kami Bangun",
+  title: "What We Build",
   description:
-    "Jasa pembuatan website, web app, aplikasi mobile Android & PWA, sistem bisnis custom, dan UI/UX design di Codeverse Labs.",
+    "Websites, web apps, Android & PWA mobile apps, custom business systems, and UI/UX design from Codeverse Labs.",
 };
 
 const serviceIcons: Record<ServiceKey, typeof Globe> = {

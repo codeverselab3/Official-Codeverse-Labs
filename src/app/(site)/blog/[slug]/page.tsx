@@ -14,7 +14,7 @@ import { getPostBySlug } from "@/lib/queries";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  if (!post) return { title: "Artikel Tidak Ditemukan" };
+  if (!post) return { title: "Article not found" };
 
   return {
     title: post.title,

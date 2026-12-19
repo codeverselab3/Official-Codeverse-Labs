@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { PostCard } from "@/components/blog/post-card";
+import { PageHero } from "@/components/layout/page-hero";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { SupabaseNotice } from "@/components/sections/supabase-notice";
 import { isSupabaseConfigured } from "@/lib/env";
@@ -12,7 +13,7 @@ import { getPosts } from "@/lib/queries";
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Artikel praktis dari tim Codeverse Labs tentang arsitektur website, Next.js, Supabase, aplikasi mobile, dan persiapan membangun software.",
+    "Practical articles from the Codeverse Labs team on software architecture, Next.js, Supabase, mobile apps, and preparing to build software.",
 };
 
 export default async function BlogPage({
@@ -27,49 +28,43 @@ export default async function BlogPage({
 
   return (
     <>
-      <section className="border-b border-ink-200 bg-blueprint py-12 sm:py-16">
-        <div className="container-page">
-          <div className="max-w-3xl">
-            <p className="eyebrow">{copy.blogPage.eyebrow}</p>
-            <h1 className="mt-3 text-3xl leading-[1.12] font-extrabold tracking-tight text-ink-900 text-balance sm:text-4xl lg:text-[2.75rem]">
-              {copy.blogPage.title}
-            </h1>
-            <p className="mt-4 text-base leading-relaxed text-ink-600 sm:text-lg">{copy.blogPage.description}</p>
-          </div>
-
-          {tags.length > 0 ? (
-            <nav aria-label={copy.blogPage.filterAria} className="mt-8 flex flex-wrap gap-2">
+      <PageHero
+        eyebrow={copy.blogPage.eyebrow}
+        title={copy.blogPage.title}
+        description={copy.blogPage.description}
+      >
+        {tags.length > 0 ? (
+          <nav aria-label={copy.blogPage.filterAria} className="mt-8 flex flex-wrap gap-2">
+            <Link
+              href="/blog"
+              aria-current={!tag ? "page" : undefined}
+              className={cn(
+                "inline-flex h-9 items-center rounded-full border px-4 text-sm font-semibold transition-all",
+                !tag
+                  ? "border-brand-600 bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_10px_20px_-12px_rgb(107_47_98/0.8)]"
+                  : "border-ink-200 bg-white/80 text-ink-700 backdrop-blur hover:border-brand-300 hover:text-brand-700",
+              )}
+            >
+              {copy.blogPage.allLabel}
+            </Link>
+            {tags.map((item) => (
               <Link
-                href="/blog"
-                aria-current={!tag ? "page" : undefined}
+                key={item}
+                href={`/blog?tag=${encodeURIComponent(item)}`}
+                aria-current={tag === item ? "page" : undefined}
                 className={cn(
-                  "inline-flex h-9 items-center rounded-lg border px-3.5 text-sm font-semibold transition-colors",
-                  !tag
-                    ? "border-brand-600 bg-brand-600 text-white"
-                    : "border-ink-200 bg-white text-ink-700 hover:border-ink-300",
+                  "inline-flex h-9 items-center rounded-full border px-4 text-sm font-semibold transition-all",
+                  tag === item
+                    ? "border-brand-600 bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_10px_20px_-12px_rgb(107_47_98/0.8)]"
+                    : "border-ink-200 bg-white/80 text-ink-700 backdrop-blur hover:border-brand-300 hover:text-brand-700",
                 )}
               >
-                {copy.blogPage.allLabel}
+                {item}
               </Link>
-              {tags.map((item) => (
-                <Link
-                  key={item}
-                  href={`/blog?tag=${encodeURIComponent(item)}`}
-                  aria-current={tag === item ? "page" : undefined}
-                  className={cn(
-                    "inline-flex h-9 items-center rounded-lg border px-3.5 text-sm font-semibold transition-colors",
-                    tag === item
-                      ? "border-brand-600 bg-brand-600 text-white"
-                      : "border-ink-200 bg-white text-ink-700 hover:border-ink-300",
-                  )}
-                >
-                  {item}
-                </Link>
-              ))}
-            </nav>
-          ) : null}
-        </div>
-      </section>
+            ))}
+          </nav>
+        ) : null}
+      </PageHero>
 
       <section className="py-14 sm:py-16">
         <div className="container-page">

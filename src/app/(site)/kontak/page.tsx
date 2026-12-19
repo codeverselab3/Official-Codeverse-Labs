@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Clock, Mail, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
 import { ContactForm } from "@/components/forms/contact-form";
+import { PageHero } from "@/components/layout/page-hero";
 import { leadOptions } from "@/config/site";
 import { env, isSupabaseConfigured } from "@/lib/env";
 import { getSiteCopy } from "@/lib/i18n";
@@ -9,9 +10,9 @@ import { isServerMailerConfigured } from "@/lib/mailer";
 import { buildEmailOrderUrl, buildWhatsappOrderUrl } from "@/lib/order";
 
 export const metadata: Metadata = {
-  title: "Kontak & Order Project",
+  title: "Contact & Start a Project",
   description:
-    "Kirim permintaan pembuatan website, aplikasi mobile, atau sistem custom ke Codeverse Labs lewat formulir, WhatsApp, atau Email.",
+    "Send a website, mobile app, or custom system request to Codeverse Labs via the form, WhatsApp, or email.",
 };
 
 function validService(value?: string): string {
@@ -32,40 +33,36 @@ export default async function KontakPage({
 
   return (
     <>
-      <section className="border-b border-ink-200 bg-blueprint py-12 sm:py-16">
-        <div className="container-page max-w-3xl">
-          <p className="eyebrow">{copy.kontakPage.eyebrow}</p>
-          <h1 className="mt-3 text-3xl leading-[1.12] font-extrabold tracking-tight text-ink-900 text-balance sm:text-4xl lg:text-[2.75rem]">
-            {copy.kontakPage.title}
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-ink-600 sm:text-lg">{copy.kontakPage.description}</p>
-
-          {waUrl || mailUrl ? (
-            <div className="mt-6 flex flex-wrap gap-3">
-              {waUrl ? (
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-brand-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
-                >
-                  <MessageCircle className="size-4" aria-hidden />
-                  {copy.kontakPage.orderWhatsapp}
-                </a>
-              ) : null}
-              {mailUrl ? (
-                <a
-                  href={mailUrl}
-                  className="inline-flex h-11 items-center gap-2 rounded-lg border border-ink-200 bg-white px-5 text-sm font-semibold text-ink-900 transition-colors hover:border-ink-300 hover:bg-ink-50"
-                >
-                  <Mail className="size-4 text-brand-600" aria-hidden />
-                  {copy.kontakPage.orderEmail}
-                </a>
-              ) : null}
-            </div>
-          ) : null}
-        </div>
-      </section>
+      <PageHero
+        eyebrow={copy.kontakPage.eyebrow}
+        title={copy.kontakPage.title}
+        description={copy.kontakPage.description}
+      >
+        {waUrl || mailUrl ? (
+          <div className="mt-7 flex flex-wrap gap-3">
+            {waUrl ? (
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 px-5 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgb(107_47_98/0.7)] transition-all hover:-translate-y-0.5"
+              >
+                <MessageCircle className="size-4" aria-hidden />
+                {copy.kontakPage.orderWhatsapp}
+              </a>
+            ) : null}
+            {mailUrl ? (
+              <a
+                href={mailUrl}
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-ink-200 bg-white/85 px-5 text-sm font-semibold text-ink-900 backdrop-blur transition-colors hover:border-ink-300 hover:bg-white"
+              >
+                <Mail className="size-4 text-brand-600" aria-hidden />
+                {copy.kontakPage.orderEmail}
+              </a>
+            ) : null}
+          </div>
+        ) : null}
+      </PageHero>
 
       <section className="py-14 sm:py-16">
         <div className="container-page grid gap-10 lg:grid-cols-12">
