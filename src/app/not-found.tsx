@@ -20,21 +20,21 @@ export default async function NotFound() {
         <div className="container-page relative flex min-h-[60vh] flex-col items-start justify-center py-20">
           <p className="eyebrow flex items-center gap-3">
             <span aria-hidden className="h-px w-6 bg-brand-400" />
-            404 · Halaman tidak ditemukan
+            404 · Page not found
           </p>
           <h1 className="mt-4 max-w-2xl font-serif text-4xl font-light tracking-[-0.03em] text-ink-950 sm:text-5xl">
-            Alamat yang Anda tuju tidak tersedia.
+            The page you&apos;re looking for isn&apos;t available.
           </h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-600">
-            Halaman mungkin telah dipindahkan, belum dipublikasikan, atau tautan yang Anda buka keliru.
+            It may have moved, not been published yet, or the link you followed may be incorrect.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/">
               <ArrowLeft className="size-4" aria-hidden />
-              Kembali ke beranda
+              Back to home
             </ButtonLink>
             <ButtonLink href="/portofolio" variant="secondary">
-              Lihat portofolio
+              View our work
             </ButtonLink>
           </div>
         </div>

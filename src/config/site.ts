@@ -4,15 +4,15 @@ export const site = {
   name: "Codeverse Labs",
   tagline: "Independent technology company",
   description:
-    "Codeverse Labs adalah independent technology company yang membangun produk digital, solusi teknologi custom, dan inovasi perangkat lunak untuk masalah nyata.",
+    "Codeverse Labs is an independent technology company building digital products, custom technology solutions, and software innovation for real-world problems.",
   location: "Indonesia",
   hours: "Senin–Jumat, 09.00–17.00 WIB",
   nav: [
-    { href: "/", label: "Beranda" },
-    { href: "/layanan", label: "Yang Kami Bangun" },
-    { href: "/portofolio", label: "Karya Kami" },
-    { href: "/tentang", label: "Tentang" },
-    { href: "/kontak", label: "Kontak" },
+    { href: "/", label: "Home" },
+    { href: "/layanan", label: "What We Build" },
+    { href: "/portofolio", label: "Our Work" },
+    { href: "/tentang", label: "About" },
+    { href: "/kontak", label: "Contact" },
   ],
 } as const;
 

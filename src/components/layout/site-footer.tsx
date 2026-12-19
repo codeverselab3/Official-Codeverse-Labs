@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { env } from "@/lib/env";
 import { DEFAULT_LOCALE, getSiteCopy, type Locale } from "@/lib/i18n";
 
@@ -80,12 +79,9 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
           <p>
             © {year} {copy.site.name}. {copy.footer.rights}
           </p>
-          <div className="flex items-center gap-4">
-            <LanguageSwitcher compact />
-            <p className="font-mono text-[11px] tracking-[0.16em] uppercase">
-              {locale === "en" ? "Independent Technology Company" : "Perusahaan Teknologi Independen"}
-            </p>
-          </div>
+          <p className="font-mono text-[11px] tracking-[0.16em] uppercase">
+            {locale === "en" ? "Independent Technology Company" : "Perusahaan Teknologi Independen"}
+          </p>
         </div>
       </div>
     </footer>

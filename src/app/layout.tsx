@@ -15,10 +15,10 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  keywords: ["software house", "jasa pembuatan website", "aplikasi android", "sistem informasi", "Next.js", "Indonesia"],
+  keywords: ["technology company", "software products", "web applications", "mobile apps", "business systems", "Next.js", "Indonesia"],
   openGraph: {
     type: "website",
-    locale: "id_ID",
+    locale: "en_US",
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id">
+    <html lang="en">
       <body className="min-h-dvh">{children}</body>
     </html>
   );

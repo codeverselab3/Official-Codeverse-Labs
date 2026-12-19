@@ -3,7 +3,7 @@ import type { ServiceKey } from "@/config/site";
 
 export type Locale = "id" | "en";
 
-export const DEFAULT_LOCALE: Locale = "id";
+export const DEFAULT_LOCALE: Locale = "en";
 export const LOCALE_COOKIE = "cv_locale";
 
 export function parseLocale(value: string | null | undefined): Locale {
