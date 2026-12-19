@@ -1,6 +1,7 @@
 ﻿import Link from "next/link";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { ProjectCover } from "@/components/projects/project-cover";
+import { CapabilityMarquee } from "@/components/sections/capability-marquee";
 import { FocusRail } from "@/components/sections/focus-rail";
 import { IntroGate } from "@/components/sections/intro-gate";
 import { Reveal } from "@/components/sections/reveal";
@@ -31,15 +32,6 @@ function RichText({ text, accent = "text-brand-800" }: { text: string; accent?: 
     </>
   );
 }
-
-const capabilities = [
-  "Web Applications",
-  "Mobile",
-  "Business Systems",
-  "Platforms",
-  "Automation",
-  "Infrastructure",
-];
 
 export default async function HomePage() {
   const [locale, projects] = await Promise.all([getServerLocale(), getProjects()]);
@@ -92,17 +84,7 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <div className="relative border-t border-ink-200/80">
-          <div className="container-page flex flex-wrap items-center gap-x-6 gap-y-2 py-4 font-mono text-[11px] tracking-[0.14em] text-ink-600 uppercase">
-            {capabilities.map((item, index) => (
-              <span key={item} className="flex items-center gap-6">
-                {index > 0 ? <span aria-hidden className="hidden size-1 rounded-full bg-ink-300 sm:block" /> : null}
-                {item}
-              </span>
-            ))}
-            <span className="ml-auto hidden text-ink-600 sm:block">Indonesia</span>
-          </div>
-        </div>
+        <CapabilityMarquee />
       </section>
 
       {/* ---------------------------------------------------------------- */}
