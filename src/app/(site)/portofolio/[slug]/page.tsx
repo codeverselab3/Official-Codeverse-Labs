@@ -55,7 +55,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 {project.client ? <span className="text-sm font-medium text-ink-600">{project.client}</span> : null}
               </div>
 
-              <h1 className="mt-4 text-3xl leading-[1.12] font-extrabold tracking-tight text-ink-900 sm:text-5xl">
+              <h1 className="mt-4 font-serif text-3xl leading-[1.1] font-light tracking-[-0.03em] text-ink-950 sm:text-5xl">
                 {project.title}
               </h1>
               <p className="mt-4 text-lg leading-relaxed text-ink-600">{project.summary}</p>
@@ -94,9 +94,9 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           {project.results.length > 0 ? (
             <dl className="mt-10 grid gap-4 sm:grid-cols-3">
               {project.results.map((item, idx) => (
-                <div key={`${item.label}-${idx}`} className="rounded-2xl border border-ink-200 bg-white p-6">
+                <div key={`${item.label}-${idx}`} className="card-lift rounded-2xl border border-ink-200 bg-white p-6 hover:border-brand-200">
                   <dt className="font-mono text-xs tracking-wide text-ink-500 uppercase">{item.label}</dt>
-                  <dd className="mt-2 text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">
+                  <dd className="mt-2 font-serif text-2xl font-light tracking-tight text-brand-800 sm:text-3xl">
                     {item.value}
                   </dd>
                 </div>

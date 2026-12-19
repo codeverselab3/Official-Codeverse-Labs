@@ -44,21 +44,21 @@ function formatLeadEmail(lead: LeadEmailPayload) {
   ].join("\n");
 
   const html = `
-    <div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:600px;color:#0a1a3a;line-height:1.6">
-      <p style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#1159eb;font-weight:700;margin:0 0 8px">
+    <div style="font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;max-width:600px;color:#14110d;line-height:1.6">
+      <p style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#703a5e;font-weight:700;margin:0 0 8px">
         Permintaan Project Baru · Codeverse Labs
       </p>
       <h2 style="margin:0 0 16px;font-size:20px">${escapeHtml(lead.name)} (${escapeHtml(service)})</h2>
       <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:20px">
-        <tr><td style="padding:6px 0;color:#5f7094;width:140px">Nama</td><td style="padding:6px 0;font-weight:600">${escapeHtml(lead.name)}</td></tr>
-        <tr><td style="padding:6px 0;color:#5f7094">Email</td><td style="padding:6px 0"><a href="mailto:${escapeHtml(lead.email)}">${escapeHtml(lead.email)}</a></td></tr>
-        <tr><td style="padding:6px 0;color:#5f7094">WhatsApp / HP</td><td style="padding:6px 0">${escapeHtml(lead.phone ?? "-")}</td></tr>
-        <tr><td style="padding:6px 0;color:#5f7094">Perusahaan</td><td style="padding:6px 0">${escapeHtml(lead.company ?? "-")}</td></tr>
-        <tr><td style="padding:6px 0;color:#5f7094">Layanan</td><td style="padding:6px 0;font-weight:600">${escapeHtml(service)}</td></tr>
-        <tr><td style="padding:6px 0;color:#5f7094">Anggaran</td><td style="padding:6px 0">${escapeHtml(budget)}</td></tr>
-        <tr><td style="padding:6px 0;color:#5f7094">Target Waktu</td><td style="padding:6px 0">${escapeHtml(timeline)}</td></tr>
+        <tr><td style="padding:6px 0;color:#5b5347;width:140px">Nama</td><td style="padding:6px 0;font-weight:600">${escapeHtml(lead.name)}</td></tr>
+        <tr><td style="padding:6px 0;color:#5b5347">Email</td><td style="padding:6px 0"><a href="mailto:${escapeHtml(lead.email)}">${escapeHtml(lead.email)}</a></td></tr>
+        <tr><td style="padding:6px 0;color:#5b5347">WhatsApp / HP</td><td style="padding:6px 0">${escapeHtml(lead.phone ?? "-")}</td></tr>
+        <tr><td style="padding:6px 0;color:#5b5347">Perusahaan</td><td style="padding:6px 0">${escapeHtml(lead.company ?? "-")}</td></tr>
+        <tr><td style="padding:6px 0;color:#5b5347">Layanan</td><td style="padding:6px 0;font-weight:600">${escapeHtml(service)}</td></tr>
+        <tr><td style="padding:6px 0;color:#5b5347">Anggaran</td><td style="padding:6px 0">${escapeHtml(budget)}</td></tr>
+        <tr><td style="padding:6px 0;color:#5b5347">Target Waktu</td><td style="padding:6px 0">${escapeHtml(timeline)}</td></tr>
       </table>
-      <div style="background:#f6f8fb;border:1px solid #dbe1ec;border-radius:10px;padding:14px 16px;font-size:14px;white-space:pre-wrap">${escapeHtml(lead.message)}</div>
+      <div style="background:#f5f1e9;border:1px solid #d6cdbd;border-radius:8px;padding:14px 16px;font-size:14px;white-space:pre-wrap">${escapeHtml(lead.message)}</div>
     </div>
   `;
 

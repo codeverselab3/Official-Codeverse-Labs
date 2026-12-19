@@ -102,7 +102,7 @@ export function AdminShell({
         </Link>
 
         <div className="rounded-xl bg-ink-50 px-3.5 py-2.5">
-          <p className="font-mono text-[10px] tracking-wider text-ink-500 uppercase">Masuk sebagai</p>
+          <p className="font-mono text-[11px] tracking-wider text-ink-500 uppercase">Masuk sebagai</p>
           <p className="truncate text-xs font-semibold text-ink-800">{userEmail}</p>
         </div>
 

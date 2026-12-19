@@ -16,11 +16,11 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "68px 76px",
-          backgroundColor: "#1b0a19",
+          backgroundColor: "#1f0f1b",
           backgroundImage:
             "linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
-          color: "#ffffff",
+          color: "#f5f1e9",
           fontFamily: "sans-serif",
         }}
       >
@@ -31,11 +31,11 @@ export default function OpenGraphImage() {
             alt=""
             width={56}
             height={56}
-            style={{ borderRadius: "14px", objectFit: "cover" }}
+            style={{ borderRadius: "8px", objectFit: "cover" }}
           />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: "24px", fontWeight: 800, letterSpacing: "0.08em" }}>CODEVERSE</span>
-            <span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.42em", color: "#8d9bb8" }}>
+            <span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.42em", color: "#b7ad9c" }}>
               LABS
             </span>
           </div>
@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
               fontSize: "16px",
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#e9b8e4",
+              color: "#ddb083",
               fontWeight: 600,
             }}
           >
@@ -66,11 +66,11 @@ export default function OpenGraphImage() {
             borderTop: "1px solid rgba(255,255,255,0.12)",
             paddingTop: "24px",
             fontSize: "18px",
-            color: "#b9c3d6",
+            color: "#b7ad9c",
           }}
         >
           <span>Next.js · Supabase · Android · UI/UX Design</span>
-          <span style={{ color: "#d8a1cf" }}>codeverse-labs</span>
+          <span style={{ color: "#c79db6" }}>codeverse-labs</span>
         </div>
       </div>
     ),

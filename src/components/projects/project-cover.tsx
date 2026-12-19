@@ -3,10 +3,10 @@ import type { ProjectCategory } from "@/lib/types";
 import { cn } from "@/lib/format";
 
 const categoryAccent: Record<ProjectCategory, { bg: string; stroke: string; badge: string }> = {
-  web: { bg: "bg-ink-950", stroke: "#4d93ff", badge: "WEB ARCHITECTURE" },
-  mobile: { bg: "bg-[#081b38]", stroke: "#25A4FF", badge: "MOBILE & OFFLINE" },
-  system: { bg: "bg-[#0a1730]", stroke: "#34d399", badge: "ATOMIC SYSTEM" },
-  ai: { bg: "bg-[#0c142c]", stroke: "#84b6ff", badge: "AI & MODELING" },
+  web: { bg: "bg-ink-950", stroke: "#c79db6", badge: "WEB ARCHITECTURE" },
+  mobile: { bg: "bg-brand-950", stroke: "#ddb083", badge: "MOBILE & OFFLINE" },
+  system: { bg: "bg-ink-900", stroke: "#b7ad9c", badge: "ATOMIC SYSTEM" },
+  ai: { bg: "bg-brand-900", stroke: "#a97193", badge: "AI & MODELING" },
 };
 
 export function ProjectCover({
@@ -47,7 +47,7 @@ export function ProjectCover({
     <div className={cn("relative overflow-hidden bg-blueprint-dark text-white select-none", theme.bg, className)}>
       <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[10px] tracking-[0.16em] text-ink-300 uppercase">{theme.badge}</span>
+          <span className="font-mono text-[11px] tracking-[0.16em] text-ink-300 uppercase">{theme.badge}</span>
           <span className="flex items-center gap-1.5" aria-hidden>
             <span className="size-1.5 rounded-full bg-white/25" />
             <span className="size-1.5 rounded-full bg-white/25" />
@@ -113,7 +113,7 @@ export function ProjectCover({
             ))}
           </div>
         ) : (
-          <span className="font-mono text-[10px] tracking-[0.12em] text-ink-400/80 uppercase">
+          <span className="font-mono text-[11px] tracking-[0.12em] text-ink-300 uppercase">
             {title}
           </span>
         )}

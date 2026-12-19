@@ -65,7 +65,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
             <span>{post.author_name}</span>
           </div>
 
-          <h1 className="mt-4 text-3xl leading-[1.15] font-extrabold tracking-tight text-ink-900 sm:text-[2.5rem]">
+          <h1 className="mt-4 font-serif text-3xl leading-[1.12] font-light tracking-[-0.03em] text-ink-950 sm:text-[2.5rem]">
             {post.title}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-ink-600">{post.excerpt}</p>
@@ -91,7 +91,8 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
           <MarkdownContent content={post.content} />
         </div>
 
-        <aside className="mt-14 rounded-2xl border border-ink-200 bg-white p-7 sm:p-8">
+        <aside className="relative mt-14 overflow-hidden rounded-2xl border border-ink-200 bg-white p-7 shadow-sm sm:p-8">
+          <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-brand-500 via-accent-500 to-accent-400" />
           <p className="eyebrow">{copy.asideEyebrow}</p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink-900">{copy.asideTitle}</h2>
           <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{copy.asideDescription}</p>
