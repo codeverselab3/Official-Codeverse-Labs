@@ -18,7 +18,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       >
         {copy.skipToContent}
       </a>
-      <main id="konten">{children}</main>
+      <main id="konten" tabIndex={-1}>
+        {children}
+      </main>
       <SiteFooter locale={locale} />
     </LocaleProvider>
   );
