@@ -17,7 +17,7 @@ Dibangun dengan **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**
 - **Tentang Kami (`/tentang`)**: prinsip engineering, standar keamanan, dan teknologi yang kami gunakan.
 - **Blog (`/blog`, `/blog/[slug]`)**: artikel Markdown (`react-markdown` + `remark-gfm`), filter tag, dan estimasi waktu baca otomatis (generated column di PostgreSQL).
 - **Kontak & Order (`/kontak`)**: formulir permintaan project dengan validasi Zod di server, honeypot anti-spam, proteksi database (`throttle_leads`), notifikasi email otomatis ke email resmi (Resend/SMTP), serta tombol order langsung via **WhatsApp** dan **Email**.
-- **Dukungan dua bahasa (ID/EN)**: seluruh halaman publik dapat diganti bahasa lewat language switcher (disimpan di cookie `cv_locale`).
+- **English-only public site**: seluruh halaman publik disajikan dalam bahasa Inggris.
 - **SEO & Metadata**: `sitemap.xml` dinamis, `robots.txt` (memblokir `/admin`), ikon `icon.png`, dan `opengraph-image` PNG dinamis.
 
 ### Admin Orderan Client (`/admin`)

@@ -25,7 +25,7 @@ Codeverse Labs membangun teknologi miliknya sendiri, mengerjakan solusi teknolog
 - Website publik: beranda, layanan ("What We Build"), portofolio ("Our Work"), tentang, blog, dan kontak/order.
 - Formulir kontak menyimpan lead ke Supabase, dilindungi validasi server, honeypot, dan rate limit database, lalu mengirim notifikasi email bila dikonfigurasi.
 - Dashboard admin: login Supabase Auth, daftar orderan, filter status, pencarian, balasan email/WhatsApp, catatan follow-up, dan hapus dengan konfirmasi.
-- Dukungan dua bahasa (Indonesia/Inggris) lewat cookie preferensi.
+- Situs publik disajikan dalam bahasa Inggris; panel admin internal tetap berbahasa Indonesia.
 - Deployment web (Netlify) dengan Supabase sebagai backend.
 
 ## Capabilities and Constraints
@@ -41,7 +41,7 @@ Codeverse Labs membangun teknologi miliknya sendiri, mengerjakan solusi teknolog
 - Logo: mark heksagonal "C" putih pada bidang plum gelap.
 - Palet identitas: ungu plum dan putih, diturunkan langsung dari logo.
 - Karakter: Indonesia, dibuat oleh developer dan technology builders, percaya diri tanpa arogan.
-- Bahasa: Indonesia sebagai default, Inggris tersedia.
+- Bahasa: Inggris untuk situs publik; Indonesia untuk panel admin internal.
 - Referensi arah visual yang dipilih pengguna: editorial, premium, minimal, dengan visual 3D abstrak sebagai signature.
 
 ## Evidence on Hand
