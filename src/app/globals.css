@@ -222,6 +222,22 @@
   );
 }
 
+/* Hero arrival while the intro curtain lifts */
+@keyframes hero-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(44px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html[data-intro="leaving"] [data-focus-rail] > section:first-child {
+  animation: hero-arrive 1.1s var(--ease-out-quart) both;
+}
+
 /* Section focus rail: one section reads at a time while scrolling */
 [data-focus-rail] > section {
   transition:

@@ -7,22 +7,18 @@ import { cn } from "@/lib/format";
 
 const labels = {
   id: {
-    enter: "Gulir untuk masuk",
-    again: "Sekali lagi",
-    skip: "Lewati",
     company: "Perusahaan Teknologi Independen",
+    dialog: "Intro Codeverse Labs. Gulir ke bawah untuk masuk.",
   },
   en: {
-    enter: "Scroll to enter",
-    again: "Once more",
-    skip: "Skip",
     company: "Independent Technology Company",
+    dialog: "Codeverse Labs intro. Scroll down to enter.",
   },
 } as const;
 
 /**
  * Intro dua langkah saat halaman dimuat: wordmark dulu, lalu hero.
- * Scroll tetap milik pengguna (tanpa scroll-jacking) dan bisa dilewati.
+ * Tanpa tombol atau teks petunjuk; scroll tetap milik pengguna.
  */
 export function IntroGate() {
   const { locale } = useLocale();
@@ -31,14 +27,16 @@ export function IntroGate() {
   const [exiting, setExiting] = useState(false);
   const [done, setDone] = useState(false);
   const cooling = useRef(false);
-  const skipRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
   const finish = useCallback(() => {
+    document.documentElement.dataset.intro = "leaving";
     setExiting(true);
     window.setTimeout(() => {
       setDone(true);
+      delete document.documentElement.dataset.intro;
       document.getElementById("konten")?.focus();
-    }, 900);
+    }, 1050);
   }, []);
 
   const advance = useCallback(() => {
@@ -73,7 +71,16 @@ export function IntroGate() {
       if (event.deltaY > 0) advance();
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "ArrowDown" || event.key === "PageDown") {
+      if (event.key === "Escape") {
+        finish();
+        return;
+      }
+      if (event.key === "Tab") {
+        event.preventDefault();
+        overlayRef.current?.focus();
+        return;
+      }
+      if (["ArrowDown", "PageDown", " ", "Enter"].includes(event.key)) {
         event.preventDefault();
         advance();
       }
@@ -95,44 +102,44 @@ export function IntroGate() {
     window.addEventListener("keydown", onKey);
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: false });
-    const focusTimer = window.setTimeout(() => skipRef.current?.focus(), 120);
+    overlayRef.current?.focus();
 
     return () => {
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
-      window.clearTimeout(focusTimer);
     };
-  }, [advance, done]);
+  }, [advance, done, finish]);
 
   if (done) return null;
 
   return (
     <div
+      ref={overlayRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
-      aria-label="Codeverse Labs"
-      className={cn(
-        "fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-canvas px-6 transition-[transform,opacity] duration-[900ms] ease-[cubic-bezier(0.25,1,0.5,1)] motion-reduce:hidden",
-        exiting && "pointer-events-none -translate-y-full opacity-0",
-      )}
+      aria-label={copy.dialog}
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-canvas px-6 outline-none motion-reduce:hidden"
+      style={{
+        clipPath: exiting ? "inset(0 0 100% 0)" : "inset(0 0 0 0)",
+        transition: "clip-path 1050ms cubic-bezier(0.76, 0, 0.24, 1)",
+      }}
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-mesh opacity-80" />
-
-      <button
-        ref={skipRef}
-        type="button"
-        onClick={finish}
-        className="absolute top-6 right-6 z-10 font-mono text-[11px] tracking-[0.18em] text-ink-500 uppercase transition-colors hover:text-ink-950"
-      >
-        {copy.skip}
-      </button>
+      <div
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-0 bg-mesh transition-opacity duration-700",
+          exiting && "opacity-0",
+        )}
+      />
 
       <div
         className={cn(
-          "relative flex flex-col items-center text-center transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]",
+          "relative flex flex-col items-center text-center transition-[transform,opacity,filter] duration-[900ms] ease-[cubic-bezier(0.25,1,0.5,1)]",
           step === 1 && "-translate-y-2",
+          exiting && "-translate-y-12 scale-105 opacity-0 blur-[3px]",
         )}
       >
         <LogoMark className="size-14 sm:size-16" />
@@ -146,23 +153,6 @@ export function IntroGate() {
           )}
         >
           {copy.company}
-        </p>
-      </div>
-
-      <div className="absolute inset-x-0 bottom-8 flex flex-col items-center gap-4">
-        <div className="flex items-center gap-2" aria-hidden>
-          {[0, 1].map((index) => (
-            <span
-              key={index}
-              className={cn(
-                "h-px w-9 transition-colors duration-500",
-                index <= step ? "bg-ink-900" : "bg-ink-200",
-              )}
-            />
-          ))}
-        </div>
-        <p className="font-mono text-[11px] tracking-[0.2em] text-ink-500 uppercase">
-          {step === 0 ? copy.enter : copy.again}
         </p>
       </div>
     </div>
