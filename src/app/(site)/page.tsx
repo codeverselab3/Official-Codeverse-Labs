@@ -1,204 +1,260 @@
-import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, Database, Globe, Layers, Mail, MessageCircle, Smartphone } from "lucide-react";
-import { PostCard } from "@/components/blog/post-card";
-import { ProjectCard } from "@/components/projects/project-card";
-import { CtaBanner } from "@/components/sections/cta-banner";
-import { SupabaseNotice } from "@/components/sections/supabase-notice";
+﻿import Link from "next/link";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { ProjectCover } from "@/components/projects/project-cover";
+import { Reveal } from "@/components/sections/reveal";
+import { SignatureSculpture } from "@/components/sections/signature-sculpture";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
-import type { ServiceKey } from "@/config/site";
+import { getHomeCopy } from "@/config/home";
 import { env, isSupabaseConfigured } from "@/lib/env";
+import { cn } from "@/lib/format";
 import { getSiteCopy } from "@/lib/i18n";
 import { getServerLocale } from "@/lib/i18n-server";
-import { buildEmailOrderUrl, buildWhatsappOrderUrl } from "@/lib/order";
-import { getFeaturedProjects, getPosts } from "@/lib/queries";
+import { getProjects } from "@/lib/queries";
 
-const serviceIcons: Record<ServiceKey, typeof Globe> = {
-  web: Globe,
-  mobile: Smartphone,
-  system: Database,
-  uiux: Layers,
-};
+/** Menyorot bagian bertanda *miring* pada copy. */
+function RichText({ text, accent = "text-brand-800" }: { text: string; accent?: string }) {
+  return (
+    <>
+      {text.split(/(\*[^*]+\*)/g).map((part, index) =>
+        part.startsWith("*") && part.endsWith("*") ? (
+          <em key={index} className={cn("italic", accent)}>
+            {part.slice(1, -1)}
+          </em>
+        ) : (
+          <span key={index}>{part}</span>
+        ),
+      )}
+    </>
+  );
+}
+
+const capabilities = [
+  "Web Applications",
+  "Mobile",
+  "Business Systems",
+  "Platforms",
+  "Automation",
+  "Infrastructure",
+];
 
 export default async function HomePage() {
-  const [locale, featuredProjects, recentPosts] = await Promise.all([
-    getServerLocale(),
-    getFeaturedProjects(4),
-    getPosts(3),
-  ]);
+  const [locale, projects] = await Promise.all([getServerLocale(), getProjects()]);
   const copy = getSiteCopy(locale);
-  const waUrl = buildWhatsappOrderUrl(env.contactWhatsapp, undefined, locale);
-  const mailUrl = buildEmailOrderUrl(env.contactEmail, undefined, locale);
+  const home = getHomeCopy(locale);
+  const work = projects.slice(0, 4);
+  const waUrl = env.contactWhatsapp ? `https://wa.me/${env.contactWhatsapp}` : "";
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-ink-200 bg-blueprint py-14 sm:py-20 lg:py-24">
-        <div className="container-page">
-          <div className="mx-auto max-w-3xl text-center animate-rise">
-            <h1 className="text-3xl leading-[1.08] font-extrabold tracking-tight text-ink-900 text-balance sm:text-5xl lg:text-[3.35rem]">
-              {copy.home.heroTitle}
-            </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink-600 text-pretty sm:text-lg">
-              {copy.home.heroSubtitle}
+      {/* ---------------------------------------------------------------- */}
+      {/* Hero                                                             */}
+      {/* ---------------------------------------------------------------- */}
+      <section className="relative overflow-hidden border-b border-ink-200">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
+        <div aria-hidden className="pointer-events-none absolute -top-24 right-0 size-[520px] rounded-full bg-brand-200/25 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute bottom-0 left-1/4 size-[420px] rounded-full bg-accent-200/25 blur-3xl" />
+
+        <div className="container-page relative grid items-center gap-10 pt-12 pb-14 sm:pt-16 lg:grid-cols-12 lg:gap-6 lg:pt-20 lg:pb-24">
+          <div className="relative z-10 lg:col-span-7">
+            <p className="eyebrow flex items-center gap-3">
+              <span aria-hidden className="size-1.5 rounded-full bg-brand-700" />
+              {home.hero.label}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              {waUrl ? (
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 text-base font-semibold text-white shadow-[0_1px_0_rgb(255_255_255/0.15)_inset,0_1px_2px_rgb(10_26_58/0.2)] transition-colors hover:bg-brand-700"
-                >
-                  <MessageCircle className="size-4" aria-hidden />
-                  {copy.home.orderWhatsapp}
-                </a>
-              ) : (
-                <ButtonLink href="/kontak" size="lg">
-                  {copy.home.orderDiscuss}
-                  <ArrowUpRight className="size-4" aria-hidden />
-                </ButtonLink>
-              )}
+            <h1 className="mt-8 font-serif text-[clamp(2.9rem,7.2vw,6.2rem)] leading-[0.98] font-light tracking-[-0.04em] text-ink-950">
+              <RichText text={home.hero.title} />
+            </h1>
 
-              {mailUrl ? (
-                <a
-                  href={mailUrl}
-                  className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg border border-ink-200 bg-white px-6 text-base font-semibold text-ink-900 transition-colors hover:border-ink-300 hover:bg-ink-50"
-                >
-                  <Mail className="size-4 text-brand-600" aria-hidden />
-                  {copy.home.orderEmail}
-                </a>
-              ) : (
-                <ButtonLink href="/kontak#form-order" variant="secondary" size="lg">
-                  {copy.home.orderForm}
-                </ButtonLink>
-              )}
+            <p className="mt-7 max-w-lg text-base leading-relaxed text-ink-600 sm:text-lg">
+              {home.hero.description}
+            </p>
 
-              <ButtonLink href="/portofolio" variant="ghost" size="lg">
-                {copy.home.viewPortfolio}
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <ButtonLink href="/layanan" size="lg">
+                {home.hero.ctaPrimary}
+                <ArrowDownRight className="size-4" aria-hidden />
+              </ButtonLink>
+              <ButtonLink href="/kontak" variant="secondary" size="lg">
+                {home.hero.ctaSecondary}
                 <ArrowUpRight className="size-4" aria-hidden />
               </ButtonLink>
             </div>
           </div>
 
-          <dl className="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-4 rounded-2xl border border-ink-200/90 bg-white/90 p-6 sm:grid-cols-3 sm:gap-6">
-            {copy.home.commitments.map((item, idx) => (
-              <div
-                key={item.label}
-                className={idx > 0 ? "border-t border-ink-100 pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6" : undefined}
-              >
-                <dt className="font-mono text-xs text-ink-500 uppercase">{item.label}</dt>
-                <dd className="mt-1 text-base font-bold text-ink-900">{item.value}</dd>
-              </div>
+          <div className="relative lg:col-span-5">
+            <SignatureSculpture className="max-w-[440px] lg:max-w-none" />
+          </div>
+        </div>
+
+        <div className="relative border-t border-ink-200/80">
+          <div className="container-page flex flex-wrap items-center gap-x-6 gap-y-2 py-4 font-mono text-[10px] tracking-[0.16em] text-ink-500 uppercase">
+            {capabilities.map((item, index) => (
+              <span key={item} className="flex items-center gap-6">
+                {index > 0 ? <span aria-hidden className="hidden size-1 rounded-full bg-ink-300 sm:block" /> : null}
+                {item}
+              </span>
             ))}
-          </dl>
+            <span className="ml-auto hidden text-ink-400 sm:block">Indonesia</span>
+          </div>
         </div>
       </section>
 
-      {/* 01 Layanan */}
-      <section className="py-14 sm:py-20">
+      {/* ---------------------------------------------------------------- */}
+      {/* Perspective                                                      */}
+      {/* ---------------------------------------------------------------- */}
+      <section className="border-b border-ink-200 py-20 sm:py-28">
+        <div className="container-page grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-3">
+            <p className="eyebrow flex items-center gap-3">
+              <span aria-hidden className="h-px w-7 bg-ink-300" />
+              {home.perspective.eyebrow}
+            </p>
+          </div>
+          <div className="lg:col-span-9">
+            <Reveal>
+              <h2 className="max-w-4xl font-serif text-[clamp(2.2rem,5vw,4.4rem)] leading-[1.02] font-light tracking-[-0.03em] text-ink-950">
+                <RichText text={home.perspective.title} />
+              </h2>
+            </Reveal>
+            <Reveal delay={120}>
+              <div className="mt-12 grid max-w-3xl gap-8 sm:grid-cols-2">
+                <p className="text-base leading-relaxed text-ink-600">{home.perspective.description}</p>
+                <p className="border-l border-ink-300 pl-5 text-sm leading-relaxed text-ink-500">
+                  {home.perspective.note}
+                </p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- */}
+      {/* What We Build                                                    */}
+      {/* ---------------------------------------------------------------- */}
+      <section className="border-b border-ink-200 py-20 sm:py-28">
         <div className="container-page">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              index="01"
-              eyebrow={copy.home.servicesEyebrow}
-              title={copy.home.servicesTitle}
-              description={copy.home.servicesDescription}
+              eyebrow={home.build.eyebrow}
+              title={home.build.title}
+              description={home.build.description}
             />
-            <Link
-              href="/layanan"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
-            >
-              {copy.home.servicesAllLink}
-              <ArrowUpRight className="size-4" aria-hidden />
-            </Link>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {copy.services.map((service, index) => {
-              const Icon = serviceIcons[service.key];
-              return (
-                <article
-                  key={service.key}
-                  className="flex flex-col justify-between rounded-2xl border border-ink-200 bg-white p-6 transition-[border-color,box-shadow] duration-200 hover:border-ink-300 hover:shadow-[0_10px_30px_rgb(10_26_58/0.05)]"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
-                        <Icon className="size-5" aria-hidden />
-                      </span>
-                      <span className="font-mono text-xs text-ink-400">0{index + 1}</span>
-                    </div>
-
-                    <h3 className="mt-5 text-xl font-bold tracking-tight text-ink-900">{service.title}</h3>
-                    <p className="mt-2.5 text-[15px] leading-relaxed text-ink-600">{service.summary}</p>
-
-                    <ul className="mt-5 space-y-2 border-t border-ink-100 pt-5 text-sm text-ink-700">
-                      {service.deliverables.map((item) => (
-                        <li key={item} className="flex items-center gap-2.5">
-                          <CheckCircle2 className="size-4 shrink-0 text-brand-600" aria-hidden />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+          <div className="mt-14 border-t border-ink-200">
+            {home.build.items.map((item, index) => (
+              <Reveal key={item.number} delay={index * 90}>
+                <article className="group grid gap-6 border-b border-ink-200 py-10 transition-colors duration-500 hover:bg-paper/70 md:grid-cols-12 md:items-center md:gap-8 md:px-2">
+                  <div className="font-mono text-[11px] tracking-[0.18em] text-ink-400 md:col-span-1">
+                    {item.number}
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-ink-100 pt-5">
-                    <div className="flex flex-wrap gap-1.5">
-                      {service.stack.slice(0, 3).map((tech) => (
-                        <Badge key={tech} mono>
-                          {tech}
+                  <div className="md:col-span-4">
+                    <h3 className="font-serif text-3xl leading-tight font-light tracking-[-0.02em] text-ink-950 sm:text-4xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm font-medium text-brand-800">{item.tagline}</p>
+                  </div>
+
+                  <div className="md:col-span-4">
+                    <p className="max-w-sm text-sm leading-relaxed text-ink-600">{item.description}</p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {item.tags.map((tag) => (
+                        <Badge key={tag} mono>
+                          {tag}
                         </Badge>
                       ))}
                     </div>
-                    <Link
-                      href={`/layanan#${service.key}`}
-                      className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700"
-                    >
-                      {copy.home.detailLink}
-                      <ArrowUpRight className="size-4" aria-hidden />
-                    </Link>
+                  </div>
+
+                  <div className="flex md:col-span-3 md:justify-end">
+                    <BuildMotif variant={index} />
                   </div>
                 </article>
-              );
-            })}
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 02 Portofolio */}
-      <section className="border-t border-ink-200 bg-white py-14 sm:py-20">
+      {/* ---------------------------------------------------------------- */}
+      {/* Selected Work                                                    */}
+      {/* ---------------------------------------------------------------- */}
+      <section className="border-b border-ink-200 bg-paper py-20 sm:py-28">
         <div className="container-page">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              index="02"
-              eyebrow={copy.home.portfolioEyebrow}
-              title={copy.home.portfolioTitle}
-              description={copy.home.portfolioDescription}
+              eyebrow={home.work.eyebrow}
+              title={home.work.title}
+              description={home.work.description}
             />
             <Link
               href="/portofolio"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
+              className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-ink-900"
             >
-              {copy.home.portfolioAllLink}
-              <ArrowUpRight className="size-4" aria-hidden />
+              {home.work.allLink}
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
             </Link>
           </div>
 
-          <div className="mt-10">
+          <div className="mt-14">
             {!isSupabaseConfigured ? (
-              <SupabaseNotice context={copy.home.portfolioEyebrow} locale={locale} />
-            ) : featuredProjects.length === 0 ? (
-              <div className="rounded-2xl border border-ink-200 bg-canvas p-8 text-center">
-                <p className="text-base font-semibold text-ink-900">{copy.home.portfolioEmptyTitle}</p>
-                <p className="mt-1 text-sm text-ink-600">{copy.home.portfolioEmptyHint}</p>
-              </div>
+              <EmptyWork title={home.work.emptyTitle} hint={home.work.emptyHint} />
+            ) : work.length === 0 ? (
+              <EmptyWork title={home.work.emptyTitle} hint={home.work.emptyHint} />
             ) : (
-              <div className="grid gap-6 md:grid-cols-2">
-                {featuredProjects.map((project) => (
-                  <ProjectCard key={project.id} project={project} locale={locale} />
+              <div className="border-t border-ink-200">
+                {work.map((project, index) => (
+                  <Reveal key={project.id} delay={index * 70}>
+                    <Link
+                      href={`/portofolio/${project.slug}`}
+                      className="group grid items-center gap-6 border-b border-ink-200 py-8 transition-colors duration-500 hover:bg-canvas md:grid-cols-12 md:gap-8"
+                    >
+                      <span className="font-mono text-[11px] tracking-[0.18em] text-ink-400 md:col-span-1">
+                        0{index + 1}
+                      </span>
+
+                      <div className="md:col-span-3">
+                        <div className="aspect-[16/10] overflow-hidden rounded-sm border border-ink-200 bg-ink-100">
+                          <ProjectCover
+                            coverUrl={project.cover_url}
+                            title={project.title}
+                            category={project.category}
+                            stack={project.stack}
+                            className="h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.05]"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="md:col-span-6">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <Badge tone="brand" mono>
+                            {copy.categories[project.category]}
+                          </Badge>
+                          {project.year ? (
+                            <span className="font-mono text-[11px] text-ink-400">{project.year}</span>
+                          ) : null}
+                        </div>
+                        <h3 className="mt-3 font-serif text-3xl leading-tight font-light tracking-[-0.02em] text-ink-950 transition-colors duration-300 group-hover:text-brand-800 sm:text-[2.1rem]">
+                          {project.title}
+                        </h3>
+                        <p className="mt-2 line-clamp-2 max-w-xl text-sm leading-relaxed text-ink-600">
+                          {project.summary}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-4 md:col-span-2 md:justify-end">
+                        <span className="font-mono text-[10px] tracking-[0.16em] text-ink-400 uppercase md:hidden">
+                          {home.work.detailLink}
+                        </span>
+                        <span className="inline-flex size-11 items-center justify-center rounded-full border border-ink-300 text-ink-900 transition-all duration-300 group-hover:border-ink-950 group-hover:bg-ink-950 group-hover:text-canvas">
+                          <ArrowUpRight className="size-4" aria-hidden />
+                        </span>
+                      </div>
+                    </Link>
+                  </Reveal>
                 ))}
               </div>
             )}
@@ -206,79 +262,182 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 03 Proses & Prinsip */}
-      <section className="border-t border-ink-200 py-14 sm:py-20">
+      {/* ---------------------------------------------------------------- */}
+      {/* How We Work                                                      */}
+      {/* ---------------------------------------------------------------- */}
+      <section className="border-b border-ink-200 py-20 sm:py-28">
         <div className="container-page">
           <SectionHeading
-            index="03"
-            eyebrow={copy.home.processEyebrow}
-            title={copy.home.processTitle}
-            description={copy.home.processDescription}
+            eyebrow={home.process.eyebrow}
+            title={home.process.title}
+            description={home.process.description}
           />
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {copy.processSteps.map((step, idx) => (
-              <div key={step.title} className="rounded-2xl border border-ink-200 bg-white p-5 sm:p-6">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-brand-600">0{idx + 1}</span>
-                  <Badge mono>{step.duration}</Badge>
+          <div className="mt-14 grid border-t border-ink-200 sm:grid-cols-2 lg:grid-cols-4">
+            {home.process.steps.map((step, index) => (
+              <Reveal
+                key={step.title}
+                delay={index * 80}
+                className="border-b border-ink-200 last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0"
+              >
+                <div className="group h-full px-1 py-8 sm:px-5">
+                  <div className="flex items-baseline justify-between">
+                    <span className="font-mono text-[11px] tracking-[0.18em] text-ink-400">0{index + 1}</span>
+                    <span aria-hidden className="h-px w-8 bg-ink-200 transition-all duration-500 group-hover:w-12 group-hover:bg-brand-600" />
+                  </div>
+                  <h3 className="mt-8 font-serif text-2xl font-light tracking-[-0.01em] text-ink-950">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2.5 max-w-[15rem] text-sm leading-relaxed text-ink-600">
+                    {step.description}
+                  </p>
                 </div>
-                <h3 className="mt-4 text-lg font-bold text-ink-900">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-600">{step.description}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 grid gap-6 rounded-2xl border border-ink-200 bg-white p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
-            {copy.principles.map((item) => (
-              <div key={item.title} className="space-y-2">
-                <h3 className="text-base font-bold text-ink-900">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-ink-600">{item.description}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 04 Blog */}
-      <section className="border-t border-ink-200 bg-white py-14 sm:py-20">
-        <div className="container-page">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <SectionHeading
-              index="04"
-              eyebrow={copy.home.blogEyebrow}
-              title={copy.home.blogTitle}
-              description={copy.home.blogDescription}
-            />
-            <Link
-              href="/blog"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
-            >
-              {copy.home.blogAllLink}
-              <ArrowUpRight className="size-4" aria-hidden />
-            </Link>
+      {/* ---------------------------------------------------------------- */}
+      {/* Principles                                                       */}
+      {/* ---------------------------------------------------------------- */}
+      <section className="border-b border-ink-200 py-20 sm:py-28">
+        <div className="container-page grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeading eyebrow={home.principles.eyebrow} title={home.principles.title} />
           </div>
 
-          <div className="mt-10">
-            {!isSupabaseConfigured ? (
-              <SupabaseNotice context={copy.home.blogEyebrow} locale={locale} />
-            ) : recentPosts.length === 0 ? (
-              <div className="rounded-2xl border border-ink-200 bg-canvas p-8 text-center">
-                <p className="text-base font-semibold text-ink-900">{copy.home.blogEmptyTitle}</p>
-                <p className="mt-1 text-sm text-ink-600">{copy.home.blogEmptyHint}</p>
-              </div>
-            ) : (
-              <div className="grid gap-6 md:grid-cols-3">
-                {recentPosts.map((post) => (
-                  <PostCard key={post.id} post={post} locale={locale} />
-                ))}
-              </div>
-            )}
+          <div className="lg:col-span-8">
+            {home.principles.items.map((item, index) => (
+              <Reveal key={item.title} delay={index * 60}>
+                <div className="grid gap-3 border-t border-ink-200 py-7 md:grid-cols-12 md:gap-6">
+                  <span className="font-mono text-[11px] tracking-[0.18em] text-ink-400 md:col-span-1">
+                    0{index + 1}
+                  </span>
+                  <h3 className="font-serif text-xl leading-snug font-light text-ink-950 md:col-span-4">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-ink-600 md:col-span-7">{item.description}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      <CtaBanner locale={locale} />
+      {/* ---------------------------------------------------------------- */}
+      {/* Contact                                                          */}
+      {/* ---------------------------------------------------------------- */}
+      <section className="relative overflow-hidden bg-ink-950 py-20 text-canvas sm:py-28">
+        <div aria-hidden className="absolute inset-0 bg-blueprint-dark opacity-50" />
+        <div aria-hidden className="absolute -top-40 right-1/4 size-[520px] rounded-full bg-brand-700/25 blur-3xl" />
+        <div aria-hidden className="absolute -bottom-52 left-0 size-[420px] rounded-full bg-accent-700/15 blur-3xl" />
+
+        <div className="container-page relative">
+          <p className="eyebrow flex items-center gap-3 text-brand-200">
+            <span aria-hidden className="h-px w-7 bg-brand-300/50" />
+            {home.contact.eyebrow}
+          </p>
+          <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
+            <h2 className="font-serif text-[clamp(2.6rem,6vw,5rem)] leading-[0.98] font-light tracking-[-0.035em] lg:col-span-8">
+              <RichText text={home.contact.title} accent="text-accent-300" />
+            </h2>
+            <div className="lg:col-span-4">
+              <p className="max-w-md text-sm leading-relaxed text-ink-300 sm:text-base">
+                {home.contact.description}
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <ButtonLink href="/kontak" variant="inverted" size="lg">
+                  {home.contact.cta}
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </ButtonLink>
+                {waUrl ? (
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 items-center gap-2 rounded-full border border-white/20 px-5 text-sm font-semibold text-canvas transition-colors hover:border-white/40 hover:bg-white/5"
+                  >
+                    <MessageCircle className="size-4" aria-hidden />
+                    WhatsApp
+                  </a>
+                ) : null}
+              </div>
+              {env.contactEmail ? (
+                <a
+                  href={`mailto:${env.contactEmail}`}
+                  className="mt-6 inline-flex items-center gap-2 text-sm text-ink-300 transition-colors hover:text-canvas"
+                >
+                  <Mail className="size-4" aria-hidden />
+                  {env.contactEmail}
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </section>
     </>
+  );
+}
+
+function EmptyWork({ title, hint }: { title: string; hint: string }) {
+  return (
+    <div className="flex flex-col items-start gap-3 border-y border-ink-200 py-16">
+      <span className="font-mono text-[11px] tracking-[0.18em] text-ink-400">[ 00 ]</span>
+      <p className="font-serif text-3xl font-light tracking-[-0.02em] text-ink-900">{title}</p>
+      <p className="max-w-md text-sm leading-relaxed text-ink-500">{hint}</p>
+    </div>
+  );
+}
+
+/** Motif abstrak berbeda untuk tiap area: produk, solusi, riset. */
+function BuildMotif({ variant }: { variant: number }) {
+  if (variant === 0) {
+    return (
+      <div aria-hidden className="relative h-28 w-36">
+        {[0, 1, 2].map((layer) => (
+          <div
+            key={layer}
+            className="absolute inset-x-4 h-16 rounded-sm border border-ink-300/80 bg-[linear-gradient(140deg,rgb(251_248_242/0.9),rgb(223_195_212/0.45))] shadow-[0_18px_30px_-24px_rgb(31_15_27/0.5)]"
+            style={{
+              top: `${18 + layer * 14}px`,
+              transform: `skewY(-8deg) translateX(${layer * 6}px)`,
+              opacity: 1 - layer * 0.18,
+            }}
+          />
+        ))}
+        <span className="absolute top-3 right-2 size-2 rounded-full bg-accent-500" />
+      </div>
+    );
+  }
+
+  if (variant === 1) {
+    const filled = new Set([0, 1, 4, 5, 7, 8, 11]);
+    return (
+      <div aria-hidden className="grid h-28 w-36 grid-cols-4 gap-1.5">
+        {Array.from({ length: 16 }).map((_, index) => (
+          <span
+            key={index}
+            className={cn(
+              "rounded-[2px] border transition-colors",
+              filled.has(index)
+                ? "border-brand-700/40 bg-brand-700/85"
+                : "border-ink-300/70 bg-transparent",
+            )}
+          />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div aria-hidden className="relative size-28">
+      <span className="absolute inset-0 rounded-full border border-ink-300" />
+      <span className="absolute inset-4 rounded-full border border-dashed border-brand-400/70" />
+      <span className="absolute inset-9 rounded-full border border-accent-400/80" />
+      <span className="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-800" />
+      <span className="absolute top-1 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-accent-500" />
+      <span className="absolute right-2 bottom-6 size-1 rounded-full bg-brand-500" />
+    </div>
   );
 }

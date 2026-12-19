@@ -10,6 +10,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
 
   return (
     <LocaleProvider initialLocale={locale}>
+      <noscript>
+        <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+      </noscript>
       <a
         href="#konten"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-ink-900 focus:px-4 focus:py-2.5 focus:text-white"

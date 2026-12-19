@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { ArrowUpRight, CheckCircle2, Database, Globe, Layers, MessageCircle, Smartphone } from "lucide-react";
+import { PageHero } from "@/components/layout/page-hero";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { FaqAccordion } from "@/components/sections/faq-accordion";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +13,7 @@ import { getServerLocale } from "@/lib/i18n-server";
 import { buildWhatsappOrderUrl } from "@/lib/order";
 
 export const metadata: Metadata = {
-  title: "Layanan",
+  title: "Yang Kami Bangun",
   description:
     "Jasa pembuatan website, web app, aplikasi mobile Android & PWA, sistem bisnis custom, dan UI/UX design di Codeverse Labs.",
 };
@@ -30,15 +31,23 @@ export default async function LayananPage() {
 
   return (
     <>
-      <section className="border-b border-ink-200 bg-blueprint py-12 sm:py-16">
-        <div className="container-page max-w-3xl">
-          <p className="eyebrow">{copy.layananPage.eyebrow}</p>
-          <h1 className="mt-3 text-3xl leading-[1.12] font-extrabold tracking-tight text-ink-900 text-balance sm:text-4xl lg:text-[2.75rem]">
-            {copy.layananPage.title}
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-ink-600 sm:text-lg">{copy.layananPage.description}</p>
+      <PageHero
+        eyebrow={copy.layananPage.eyebrow}
+        title={copy.layananPage.title}
+        description={copy.layananPage.description}
+      >
+        <div className="mt-8 flex flex-wrap gap-2">
+          {copy.services.map((service) => (
+            <a
+              key={service.key}
+              href={`#${service.key}`}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink-200 bg-white/80 px-4 text-sm font-semibold text-ink-700 backdrop-blur transition-colors hover:border-brand-300 hover:text-brand-700"
+            >
+              {service.title}
+            </a>
+          ))}
         </div>
-      </section>
+      </PageHero>
 
       <section className="py-14 sm:py-16">
         <div className="container-page space-y-8">
@@ -48,11 +57,11 @@ export default async function LayananPage() {
               <article
                 id={service.key}
                 key={service.key}
-                className="scroll-mt-24 grid gap-8 rounded-2xl border border-ink-200 bg-white p-7 sm:p-10 lg:grid-cols-12"
+                className="card-lift scroll-mt-24 grid gap-8 rounded-2xl border border-ink-200 bg-white p-7 hover:border-brand-200 sm:p-10 lg:grid-cols-12"
               >
                 <div className="min-w-0 lg:col-span-5">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                    <span className="inline-flex size-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-[0_10px_24px_-10px_rgb(132_61_121/0.75)]">
                       <Icon className="size-5" aria-hidden />
                     </span>
                     <span className="font-mono text-xs text-ink-400">
