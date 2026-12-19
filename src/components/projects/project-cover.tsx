@@ -4,8 +4,8 @@ import { cn } from "@/lib/format";
 
 const categoryAccent: Record<ProjectCategory, { bg: string; stroke: string; badge: string }> = {
   web: { bg: "bg-ink-950", stroke: "#c79db6", badge: "WEB ARCHITECTURE" },
-  mobile: { bg: "bg-brand-950", stroke: "#ddb083", badge: "MOBILE & OFFLINE" },
-  system: { bg: "bg-ink-900", stroke: "#b7ad9c", badge: "ATOMIC SYSTEM" },
+  mobile: { bg: "bg-brand-950", stroke: "#d8b4e2", badge: "MOBILE & OFFLINE" },
+  system: { bg: "bg-ink-900", stroke: "#bdacbb", badge: "ATOMIC SYSTEM" },
   ai: { bg: "bg-brand-900", stroke: "#a97193", badge: "AI & MODELING" },
 };
 

@@ -5,18 +5,18 @@
   --font-serif: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
 
-  /* Warm neutral ink */
-  --color-ink-950: #14110d;
-  --color-ink-900: #1d1914;
-  --color-ink-800: #2b261f;
-  --color-ink-700: #3e382e;
-  --color-ink-600: #5b5347;
-  --color-ink-500: #6f6658;
-  --color-ink-400: #968c7c;
-  --color-ink-300: #b7ad9c;
-  --color-ink-200: #d6cdbd;
-  --color-ink-100: #e9e2d4;
-  --color-ink-50: #f3eee4;
+  /* Plum-tinted neutral ink */
+  --color-ink-950: #160d15;
+  --color-ink-900: #211521;
+  --color-ink-800: #312131;
+  --color-ink-700: #443044;
+  --color-ink-600: #5f4a5e;
+  --color-ink-500: #7a6579;
+  --color-ink-400: #9b8799;
+  --color-ink-300: #bdacbb;
+  --color-ink-200: #dcd0da;
+  --color-ink-100: #ece4eb;
+  --color-ink-50: #f5f0f4;
 
   /* Brand plum (from the logo) */
   --color-brand-50: #f8f1f5;
@@ -31,21 +31,21 @@
   --color-brand-900: #351c2e;
   --color-brand-950: #1f0f1b;
 
-  /* Accent: champagne copper */
-  --color-accent-50: #fbf4ec;
-  --color-accent-100: #f6e7d6;
-  --color-accent-200: #ecd0b0;
-  --color-accent-300: #ddb083;
-  --color-accent-400: #cc8c55;
-  --color-accent-500: #b9723a;
-  --color-accent-600: #a05c2c;
-  --color-accent-700: #814825;
-  --color-accent-800: #693b22;
-  --color-accent-900: #56311f;
-  --color-glow-cyan: #ddb083;
+  /* Accent: soft lilac (the lighter face of the logo plum) */
+  --color-accent-50: #faf5fb;
+  --color-accent-100: #f3e8f6;
+  --color-accent-200: #e7d1ed;
+  --color-accent-300: #d8b4e2;
+  --color-accent-400: #c084d4;
+  --color-accent-500: #a15fb4;
+  --color-accent-600: #7f4294;
+  --color-accent-700: #643177;
+  --color-accent-800: #4f275d;
+  --color-accent-900: #3f2149;
+  --color-glow-cyan: #d8b4e2;
 
-  --color-canvas: #f5f1e9;
-  --color-paper: #fbf8f2;
+  --color-canvas: #faf7fb;
+  --color-paper: #ffffff;
 
   --color-success-50: #eef6ef;
   --color-success-600: #2f6b45;
@@ -120,7 +120,7 @@
 
 /* Soft directional wash for page headers (single gradient, not a decorative grid) */
 @utility bg-blueprint {
-  background-image: radial-gradient(70% 55% at 50% 0%, rgb(29 25 20 / 0.055), transparent 72%);
+  background-image: radial-gradient(70% 55% at 50% 0%, rgb(58 20 57 / 0.05), transparent 72%);
 }
 
 @utility bg-blueprint-dark {
@@ -189,9 +189,9 @@
 @utility bg-mesh {
   background-image:
     radial-gradient(55% 45% at 12% 6%, rgb(112 58 94 / 0.1), transparent 62%),
-    radial-gradient(45% 40% at 88% 10%, rgb(185 114 58 / 0.1), transparent 62%),
+    radial-gradient(45% 40% at 88% 10%, rgb(161 95 180 / 0.12), transparent 62%),
     radial-gradient(55% 50% at 70% 96%, rgb(53 28 46 / 0.06), transparent 60%),
-    linear-gradient(to bottom, #faf7f1 0%, var(--color-canvas) 100%);
+    linear-gradient(to bottom, #fdfbfd 0%, var(--color-canvas) 100%);
 }
 
 @utility glass-panel {

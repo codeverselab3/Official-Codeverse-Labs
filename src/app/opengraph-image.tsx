@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
               fontSize: "16px",
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#ddb083",
+              color: "#d8b4e2",
               fontWeight: 600,
             }}
           >

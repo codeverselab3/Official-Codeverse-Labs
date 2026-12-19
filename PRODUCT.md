@@ -39,6 +39,7 @@ Codeverse Labs membangun teknologi miliknya sendiri, mengerjakan solusi teknolog
 
 - Nama: **Codeverse Labs**.
 - Logo: mark heksagonal "C" putih pada bidang plum gelap.
+- Palet identitas: ungu plum dan putih, diturunkan langsung dari logo.
 - Karakter: Indonesia, dibuat oleh developer dan technology builders, percaya diri tanpa arogan.
 - Bahasa: Indonesia sebagai default, Inggris tersedia.
 - Referensi arah visual yang dipilih pengguna: editorial, premium, minimal, dengan visual 3D abstrak sebagai signature.

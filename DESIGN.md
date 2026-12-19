@@ -2,14 +2,14 @@
 name: Codeverse Labs
 description: Independent technology company website with an editorial voice and a kinetic 3D signature.
 colors:
-  canvas: "#f5f1e9"
-  paper: "#fbf8f2"
-  ink: "#14110d"
-  ink-muted: "#5b5347"
+  canvas: "#faf7fb"
+  paper: "#ffffff"
+  ink: "#160d15"
+  ink-muted: "#5f4a5e"
   plum: "#351c2e"
   plum-bright: "#703a5e"
-  copper: "#b9723a"
-  line: "#d6cdbd"
+  lilac: "#d8b4e2"
+  line: "#dcd0da"
 typography:
   display:
     fontFamily: "Fraunces Variable, Georgia, serif"
@@ -61,10 +61,10 @@ components:
 
 The visual signature is a modular lattice of ceramic nodes joined by thin metal rods: ideas connecting into systems. It is rendered in CSS 3D rather than WebGL, so it stays lightweight, works everywhere, and can be replaced by a static frame when motion is reduced.
 
-The surrounding page is editorial and quiet: warm paper, near-black ink, a single plum accent drawn from the logo, and champagne copper reserved for the sculpture's material. Typography does the heavy lifting. Sections are separated by hairlines and generous space rather than cards.
+The surrounding page is editorial and quiet: porcelain white, plum-tinted ink, a single plum accent drawn from the logo, and soft lilac reserved for the sculpture's material. Typography does the heavy lifting. Sections are separated by hairlines and generous space rather than cards.
 
 **Key Characteristics:**
-- Warm off-white canvas, charcoal ink, plum accent.
+- Porcelain-white canvas, plum-tinted ink, plum accent.
 - Large serif display type, restrained sans body, mono only for measurements and sequence.
 - Asymmetric twelve-column layouts with deliberate empty space.
 - Flat surfaces with hairline borders; elevation only for the floating sculpture and hover lift.
@@ -72,22 +72,22 @@ The surrounding page is editorial and quiet: warm paper, near-black ink, a singl
 
 ## Colors
 
-A warm neutral field with one deep accent and a metallic highlight.
+A porcelain field with one deep plum accent and a lilac highlight.
 
 ### Primary
 - **Codeverse Plum** (#351c2e): brand anchor, headline emphasis, active states, and the sculpture's core node. The brighter plum (#703a5e) is used for links and hover.
 
 ### Tertiary
-- **Champagne Copper** (#b9723a): material highlight in the sculpture, small marks, and warm accents on dark surfaces. Never used as a large background.
+- **Soft Lilac** (#d8b4e2): the lighter face of the logo plum, used for the sculpture's glass and small highlights. Never used as a large background.
 
 ### Neutral
-- **Warm Canvas** (#f5f1e9): the page ground.
-- **Paper** (#fbf8f2): alternating sections and elevated surfaces.
-- **Ink** (#14110d): primary text and the primary button.
-- **Muted Ink** (#5b5347): secondary text that still meets AA contrast.
-- **Hairline** (#d6cdbd): borders and dividers.
+- **Porcelain Canvas** (#faf7fb): the page ground.
+- **Paper** (#ffffff): alternating sections and elevated surfaces.
+- **Ink** (#160d15): primary text and the primary button.
+- **Muted Ink** (#5f4a5e): secondary text that still meets AA contrast.
+- **Hairline** (#dcd0da): borders and dividers.
 
-**The One Accent Rule.** Plum carries identity; copper appears only where a material or small mark needs warmth. Do not introduce a third chromatic accent.
+**The One Accent Rule.** Plum carries identity; lilac appears only where a material or small mark needs light. Do not introduce a third chromatic accent.
 
 ## Typography
 
@@ -157,6 +157,7 @@ The page is flat. Depth comes from the 3D lattice, layered gradients, and a soft
 ### Don't:
 - **Don't** add eyebrows or kickers above section headings; the hero label is the only sanctioned one.
 - **Don't** use gradient text, decorative grids, or glassmorphism as default decoration.
+- **Don't** introduce warm copper, orange, or green as an accent; the identity is plum and white.
 - **Don't** set mono type on ordinary prose.
 - **Don't** use italics as the default accent; use plum color or weight instead.
 - **Don't** invent clients, testimonials, metrics, or social accounts.

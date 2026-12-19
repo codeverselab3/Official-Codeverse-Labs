@@ -58,7 +58,7 @@ function formatLeadEmail(lead: LeadEmailPayload) {
         <tr><td style="padding:6px 0;color:#5b5347">Anggaran</td><td style="padding:6px 0">${escapeHtml(budget)}</td></tr>
         <tr><td style="padding:6px 0;color:#5b5347">Target Waktu</td><td style="padding:6px 0">${escapeHtml(timeline)}</td></tr>
       </table>
-      <div style="background:#f5f1e9;border:1px solid #d6cdbd;border-radius:8px;padding:14px 16px;font-size:14px;white-space:pre-wrap">${escapeHtml(lead.message)}</div>
+      <div style="background:#faf7fb;border:1px solid #dcd0da;border-radius:8px;padding:14px 16px;font-size:14px;white-space:pre-wrap">${escapeHtml(lead.message)}</div>
     </div>
   `;
 
