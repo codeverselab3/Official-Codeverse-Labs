@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,7 +19,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -36,58 +36,73 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b bg-canvas/95 transition-[border-color,box-shadow] duration-200",
-        scrolled ? "border-ink-200 shadow-[0_1px_12px_rgb(10_26_58/0.05)]" : "border-transparent",
+        "sticky top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500",
+        scrolled || open
+          ? "border-b border-ink-200/80 bg-canvas/90 backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent",
       )}
     >
-      <div className="container-page flex h-[68px] items-center justify-between gap-4 sm:gap-6">
-        <Link href="/" className="shrink-0 rounded-md" aria-label={copy.header.homeAria} onClick={() => setOpen(false)}>
+      <div className="container-page flex h-[72px] items-center justify-between gap-6">
+        <Link
+          href="/"
+          className="shrink-0 rounded-sm"
+          aria-label={copy.header.homeAria}
+          onClick={() => setOpen(false)}
+        >
           <Logo />
         </Link>
 
-        <nav aria-label={copy.header.mainNavAria} className="hidden items-center gap-1 md:flex">
-          {copy.site.nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              className={cn(
-                "relative rounded-md px-3.5 py-2 text-[15px] font-medium transition-colors",
-                isActive(item.href) ? "text-ink-900" : "text-ink-600 hover:text-ink-900",
-              )}
-            >
-              {item.label}
-              {isActive(item.href) ? (
-                <span aria-hidden className="absolute inset-x-3.5 -bottom-[13px] h-0.5 rounded-full bg-brand-600" />
-              ) : null}
-            </Link>
-          ))}
+        <nav aria-label={copy.header.mainNavAria} className="hidden items-center gap-6 lg:flex xl:gap-8">
+          {copy.site.nav.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "group relative py-2 text-[13px] font-medium tracking-tight transition-colors duration-300",
+                  active ? "text-ink-950" : "text-ink-500 hover:text-ink-950",
+                )}
+              >
+                {item.label}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute bottom-0 left-0 h-px bg-ink-950 transition-all duration-300",
+                    active ? "w-full" : "w-0 group-hover:w-full",
+                  )}
+                />
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden items-center gap-4 lg:flex">
           <LanguageSwitcher />
           <ButtonLink href="/kontak" size="sm">
             {copy.header.cta}
-            <ArrowUpRight className="size-4" aria-hidden />
+            <ArrowUpRight className="size-3.5" aria-hidden />
           </ButtonLink>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-1.5 lg:hidden">
           <LanguageSwitcher compact />
           <button
             type="button"
-            className="-mr-2 inline-flex size-11 items-center justify-center rounded-lg text-ink-900 hover:bg-ink-100"
+            className="-mr-2 inline-flex size-11 items-center justify-center rounded-full text-ink-900 hover:bg-ink-100"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? copy.header.closeMenu : copy.header.openMenu}
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
+            {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
           </button>
         </div>
       </div>
@@ -95,42 +110,43 @@ export function SiteHeader() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="fixed inset-x-0 top-[68px] bottom-0 z-40 overflow-y-auto border-t border-ink-200 bg-canvas md:hidden"
+        className="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto border-t border-ink-200 bg-canvas lg:hidden"
       >
-        <nav aria-label={copy.header.mobileNavAria} className="container-page flex flex-col py-4">
-          {[
-            { href: "/", label: copy.header.homeLabel },
-            ...copy.site.nav,
-            { href: "/kontak", label: copy.header.contactLabel },
-          ].map((item) => {
-            const active = item.href === "/" ? pathname === "/" : isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex min-h-14 items-center justify-between border-b border-ink-100 text-xl font-semibold",
-                  active ? "text-brand-600" : "text-ink-900",
-                )}
-              >
-                {item.label}
-                <ArrowUpRight className="size-5 text-ink-400" aria-hidden />
-              </Link>
-            );
-          })}
-
-          <div className="mt-6 flex items-center justify-between rounded-xl border border-ink-200 bg-white px-4 py-3">
-            <span className="text-sm font-semibold text-ink-700">
-              {locale === "en" ? "Language" : "Bahasa"}
-            </span>
-            <LanguageSwitcher />
+        <nav aria-label={copy.header.mobileNavAria} className="container-page flex min-h-full flex-col justify-between py-8">
+          <div className="flex flex-col">
+            {copy.site.nav.map((item, index) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "group flex items-baseline justify-between gap-4 border-b border-ink-200/70 py-4",
+                    active ? "text-brand-800" : "text-ink-900",
+                  )}
+                >
+                  <span className="font-serif text-[clamp(1.9rem,8vw,2.6rem)] leading-none font-light tracking-[-0.02em]">
+                    {item.label}
+                  </span>
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-ink-400">
+                    0{index + 1}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
 
-          <ButtonLink href="/kontak" size="lg" className="mt-5 w-full" onClick={() => setOpen(false)}>
-            {copy.header.cta}
-          </ButtonLink>
+          <div className="mt-10 space-y-4">
+            <ButtonLink href="/kontak" size="lg" className="w-full" onClick={() => setOpen(false)}>
+              {copy.header.cta}
+              <ArrowUpRight className="size-4" aria-hidden />
+            </ButtonLink>
+            <p className="text-center font-mono text-[10px] tracking-[0.18em] text-ink-400 uppercase">
+              Codeverse Labs · Indonesia
+            </p>
+          </div>
         </nav>
       </div>
     </header>
